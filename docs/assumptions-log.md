@@ -72,24 +72,58 @@ Legend: **Verified** = directly observed on the date above. **Assumption** = not
 | C-03 | The assignment text says "AE22 and AE-23" (missing hyphen). | Treated as typo; IDs are AE-22 and AE-23. |
 | C-04 | The assignment is a four-week plan; the available time is about two weeks. | Confirmed by the candidate on 2026-11-19. The plan is compressed (see `test-strategy.md` section 10). |
 
+### 1.6 Observations added 2026-11-20 (Phase 1)
+
+| ID | Observation | How verified |
+|---|---|---|
+| V-34 | A-02 confirmed: `POST /api/createAccount` → body 201 "User created!"; `DELETE /api/deleteAccount` → 200 "Account deleted!"; `PUT /api/updateAccount` → 200 "User updated!"; `GET /api/getUserDetailByEmail` → 200 with user object. HTTP status was 200 in all of these. | Disposable account spike, then automated in tests/api/account.spec.ts |
+| V-35 | `getUserDetailByEmail` returns `birth_day` (not `birth_date`) and `first_name`/`last_name`; it does **not** return password or mobile number. After `updateAccount` the change is visible on read. | Spike + test |
+| V-36 | `verifyLogin` with valid email and **wrong password** → body 404 "User not found!". Valid credentials → 200 "User exists!" (A-03 confirmed). | Test |
+| V-37 | Duplicate `createAccount` → body 400 "Email already exists!". | Spike + test |
+| V-38 | `deleteAccount` or `updateAccount` with a wrong password → body 404 "Account not found!"; a second delete of a deleted account gives the same. After delete, `getUserDetailByEmail` → 404 "Account not found with this email, try another email!". | Spike + test |
+| V-39 | **Third-party DOM mutation (A-09 partly confirmed).** In Chromium, Google ad scripts inject `div.google-anno-skip` tooltips and `a.google-anno` word links inside product-name `<p>` elements, so raw `textContent` differs from the data (for example "…PinkBrowse Clothing"). The raw HTML from the server is clean. The page loads 8 iframes and ad hosts (googlesyndication, doubleclick). | Browser DOM inspection; first AE-24 run failed on it. Page object now strips injected nodes. |
+| V-40 | **The site intermittently returns HTTP 503 with an HTML body "This website is under heavy load (queue full)"** for API requests, including `deleteAccount`. Evidence with the status captured: 2 of 3 consecutive API-project runs before retry handling existed (on `getUserDetailByEmail`, `productsList` and `deleteAccount`), and 1 absorbed by the client retry during the Phase 1 closure run (a `getUserDetailByEmail` GET inside an AE-22 test). Two other earlier failures are **unattributed**: an AE-24 run failing at `page.goto` (error text not captured) and an AE-24 run failing with "body is not valid JSON" (the HTTP status was not yet captured then). Two cleanup deletions failed with 503 before retry handling existed, so up to two disposable accounts created that day may remain on the site (see section 5 of this log). | Run output; closure run JSON annotation `site-503-retry` |
+| V-41 | `PUT /api/updateAccount` without `email` returned a real **HTTP 405** with body 400 "Bad request, email parameter is missing in PUT request.". This is the only case seen where HTTP status was not 200; undocumented, so not asserted. | Spike (accidental malformed request) |
+| V-42 | Search matches a product when the term appears (case-insensitive) in its name **or** category. "tshirt" returns 6 products, only 2 contain it in the name. A leading space changes the result (" top" → 12 not 14); not asserted. | Probe + test |
+
+### 1.7 Observations added 2026-11-24 (Phase 2, UI)
+
+All seen in Chromium with ad hosts blocked, using disposable accounts that were deleted afterwards.
+
+| ID | Observation | How verified |
+|---|---|---|
+| V-43 | An account registered through the **UI** stores `birth_month` as the month number (`"6"`), while an account created through the **API** with `"June"` reads back `"June"`. Both read back through `getUserDetailByEmail`. Recorded as an observation, not claimed as a defect: the two entry points use different representations. | AE-01 first run failed on it; test oracle uses the number for UI-registered accounts (`expectedUserDetail(account, 'ui')`). |
+| V-43b | Cart quantity 10 is accepted and totals 10 × unit price (A-07 confirmed for 10). The quantity input has `min="1"`, no `max`. 0, negative and non-numeric values were not tried and are not asserted. | Exploration + AE-12 boundary test |
+| V-44 | A duplicate-email signup is answered at URL `/signup` with the message "Email Address already exist!" and the login page content (no account form). | Exploration + AE-04 |
+| V-45 | **Order flow.** After "Place Order" the browser goes to `/payment`; paying with dummy values leads to `/payment_done/<total>` (the URL ends with the order total). The page shows "Order Placed!" and "Congratulations! Your order has been confirmed!". The published text "Your order has been placed successfully!" exists only as a hidden alert on `/payment`. The invoice link is `/download_invoice/<total>` and downloads **`invoice.txt` (64 bytes in the exploration run)** containing exactly `Hi <first> <last>, Your total purchase amount is <total>. Thank you`. | Exploration and flagship test |
+| V-46 | Submitting the search box empty navigates to `/products?search=` and shows heading "All Products" with all 34 cards. A search with no match shows "Searched Products" with 0 cards. | Exploration + AE-08 |
+| V-47 | Checkout address blocks (`#address_delivery`, `#address_invoice`) render: `h3` title, `Mr. First Last`, company, address 1, address 2, `City State Zip`, country, phone, one `li` each. Delivery and billing were identical for a fresh account. The order table has a final "Total Amount" row. A cart page has **no** grand-total row (totals only on checkout). A-04 confirmed. | Exploration + AE-15/16 |
+| V-48 | **Script-bound controls.** Add-to-cart, "Proceed To Checkout" (an `<a>` with no `href`), the cart delete cross, and the category accordion do nothing if clicked before the page's scripts have run; the click is lost silently. Tests wait for the `load` state first. This explains 4 failures seen during the day (AE-09, AE-13, AE-15, AE-16); after the change each passed on re-run (AE-13 3/3). Evidence is circumstantial: it is not proven that `load` is the exact event the handlers wait for. | Failed runs, snapshot showing an href-less anchor, re-runs |
+| V-49 | **Cart persistence (A-06).** In a clean session a guest cart survived login: 1 of 1 item present. In an earlier exploration the cart was empty after login when the same session had first made a failed login and a failed duplicate signup. Not reproduced since and **unexplained**; AE-14 only claims the clean-session case. | Exploration runs 2026-11-24 |
+| V-50 | A registered user keeps their cart across logout and login (**not tested**; the logout redirect race in my exploration script ended the run). The logout link lands on `/login` (URL changes via redirect from `/logout`). | Exploration |
+| V-51 | Heading text is uppercase through CSS only; the DOM text is mixed case ("Searched Products"). Matching is case-insensitive in tests. Success alerts exist hidden in the DOM (V-33); tests assert `toBeHidden()` before the action and `toBeVisible()` after. | Exploration |
+| V-52 | The contact form submit shows a `confirm` dialog "Press OK to proceed!". The click does not return until the dialog is handled. After accepting, a success alert appears and a "Home" button links to `/`. | Exploration + AE-19 |
+| V-53 | The recommended-items carousel has 6 items; the active slide shows the first ones. Adding from it works and the cart row matches the live catalogue price. The carousel can rotate, so the item is chosen from the active slide and checked against the API by product id. | Exploration + AE-21 |
+| V-54 | The first exploration of the flow created one account (`qa.explore.<random>@example.com`) whose email was not printed before my script failed. It could not be identified or deleted. See section 5. | Run output |
+
 ## 2. Assumptions to verify (do not rely on them yet)
 
 | ID | Assumption | Why it matters | How/when to verify |
 |---|---|---|---|
-| A-01 | Account-information form fields and labels match published TC 1 (title, name, email, password, date of birth, newsletter and offers checkboxes, first/last name, company, address 1/2, country, state, city, zipcode, mobile). Not observable without submitting signup. | Registration and address fixtures. | First implementation spike (approved account creation, disposable data). |
-| A-02 | `POST /api/createAccount` returns `responseCode` 201 "User created!"; `DELETE /api/deleteAccount` returns 200 "Account deleted!"; `PUT /api/updateAccount` returns 200 "User updated!"; `GET /api/getUserDetailByEmail` returns the stored details on success. Not probed because they change data. | AE-22, fixtures, cleanup. | Implementation spike with a unique disposable user. |
-| A-03 | `verifyLogin` with valid details returns `responseCode` 200 "User exists!" (API 7). Needs an existing account. | AE-05. | After A-02. |
-| A-04 | Delivery and billing address blocks on `/checkout` show registration data in a field-by-field readable structure. Not visible as a guest. | AE-16 assertions. | Implementation spike. |
-| A-05 | Registering at checkout (TC 14) returns the user to the cart/checkout and keeps cart items. | Flagship journey. | Implementation spike. |
-| A-06 | Guest cart contents survive login (TC 20). | AE-14. | Implementation spike. |
-| A-07 | Quantity above 4 (for example 10 or 99) is accepted and totals are quantity × unit price. Quantity 0, negative or non-numeric is *not* officially supported, so no behaviour is asserted for those values. | AE-12 boundary. | Observe once, document, then decide the oracle. |
-| A-08 | Invoice download is a file download event (type and content unknown, possibly text). | AE-17. | Implementation spike. |
-| A-09 | Ads or overlay iframes can intercept clicks on some pages. Reported by the community but **not observed** here. | Locator and click reliability. | Observe during UI build; never use blanket force clicks. |
-| A-10 | Search UI with an empty input behaves like the empty-parameter URL (V-23). | AE-08. | Browser check during implementation. |
-| A-11 | Contact form accepts a missing name/subject/message (only `email` is HTML-required). Outcome unknown. | AE-19 edge case. | Observe, then document oracle. |
-| A-12 | `example.com` or `example.invalid` style email domains are accepted by signup. (`example.invalid` was accepted by the API login check, which proves nothing about signup.) | Unique-user generation. | Spike with the first disposable account. |
+| A-01 | **CONFIRMED 2026-11-24 (exploration + AE-01).** Account-information form fields and labels match published TC 1 (title, name, email, password, date of birth, newsletter and offers checkboxes, first/last name, company, address 1/2, country, state, city, zipcode, mobile). The data-qa ids are `name`, `email`, `password`, `days`, `months`, `years`, `first_name`, `last_name`, `company`, `address`, `address2`, `country`, `state`, `city`, `zipcode`, `mobile_number`, `create-account`. Not observable without submitting signup. | Registration and address fixtures. | First implementation spike (approved account creation, disposable data). |
+| A-02 | **CONFIRMED 2026-11-20 (V-34 to V-38).** `POST /api/createAccount` returns `responseCode` 201 "User created!"; `DELETE /api/deleteAccount` returns 200 "Account deleted!"; `PUT /api/updateAccount` returns 200 "User updated!"; `GET /api/getUserDetailByEmail` returns the stored details on success. Not probed because they change data. | AE-22, fixtures, cleanup. | Implementation spike with a unique disposable user. |
+| A-03 | **CONFIRMED 2026-11-20 (V-36).** `verifyLogin` with valid details returns `responseCode` 200 "User exists!" (API 7). Needs an existing account. | AE-05. | After A-02. |
+| A-04 | **CONFIRMED 2026-11-24 (V-47).** Delivery and billing address blocks on `/checkout` show registration data in a field-by-field readable structure. Not visible as a guest. | AE-16 assertions. | Implementation spike. |
+| A-05 | **CONFIRMED 2026-11-24 (flagship test).** Registering at checkout (TC 14) returns the user to the home page after "Continue"; the cart items were still present when the test returned to the cart. | Flagship journey. | Implementation spike. |
+| A-06 | **PARTLY CONFIRMED 2026-11-24 (V-49): holds in a clean session, one unexplained contrary observation.** Guest cart contents survive login (TC 20). | AE-14. | Implementation spike. |
+| A-07 | **CONFIRMED for quantity 4 and 10 (V-43b); 0, negative and non-numeric still untested by design.** Quantity above 4 (for example 10 or 99) is accepted and totals are quantity × unit price. Quantity 0, negative or non-numeric is *not* officially supported, so no behaviour is asserted for those values. | AE-12 boundary. | Observe once, document, then decide the oracle. |
+| A-08 | **CONFIRMED 2026-11-24 (V-45).** Invoice download is a file download event; the file is plain text `invoice.txt`. | AE-17. | Implementation spike. |
+| A-09 | **PARTLY CONFIRMED 2026-11-20 (V-39): ad scripts mutate the DOM; click interception not yet observed.** Ads or overlay iframes can intercept clicks on some pages. Reported by the community but **not observed** here. | Locator and click reliability. | Observe during UI build; never use blanket force clicks. |
+| A-10 | **CONFIRMED 2026-11-24 (V-46).** Search UI with an empty input behaves like the empty-parameter URL (V-23). | AE-08. | Browser check during implementation. |
+| A-11 | **NOT TESTED (2026-11-24).** Only the missing-email case was automated (the browser blocks it, V-26). Contact form accepts a missing name/subject/message (only `email` is HTML-required). Outcome unknown. | AE-19 edge case. | Observe, then document oracle. |
+| A-12 | **CONFIRMED 2026-11-24.** `example.com` addresses are accepted by UI signup and by `createAccount` (many accounts created). `example.invalid` was accepted by the API login check, which proves nothing about signup. | Unique-user generation. | Spike with the first disposable account. |
 | A-13 | Product price and stock data stay stable between runs and during the daily 05:00 PKT run. | Flaky/false failures, RCA category `THIRD_PARTY_DEPENDENCY`. | Read prices live at test start, never hardcode them. |
-| A-14 | Two workers do not trigger rate limiting or Cloudflare challenges. | Repeatability gate. | Start with 1–2 workers; record any challenge as evidence. |
+| A-14 | **NO CHALLENGE SEEN on 2026-11-24** in 2 workers across about 6 full or partial runs (the full run had 0 HTTP 503s). Earlier 503s on 2026-11-20 are recorded in V-40. Two workers do not trigger rate limiting or Cloudflare challenges. | Repeatability gate. | Start with 1–2 workers; record any challenge as evidence. |
 | A-15 | The scheduled run sits in an acceptable time window for the site (00:00 UTC). | CI evidence. | First scheduled run. |
 
 ## 3. Intended oracles for boundary cases (where the site gives no official rule)
@@ -105,3 +139,18 @@ Legend: **Verified** = directly observed on the date above. **Assumption** = not
 ## 4. Change control
 
 Any new observation or contradiction is added here with the date and method. An assumption is only moved to "Verified" with evidence (response, screenshot or trace). Test expectations must reference the observation ID, for example `V-11`, in their traceability row.
+
+## 5. Residual disposable accounts (cleanup ledger)
+
+| Date | Source | Count | Evidence | Status |
+|---|---|---|---|---|
+| 2026-11-20 | Two `deleteAccount` calls failed with HTTP 503 at 12:01 UTC, before retry handling existed. Tests: "[AE-22] account lifecycle" and "[AE-22] deleting with a wrong password…". | up to 2 | `reports/cleanup-log.jsonl` entries `FAILED` (that log was later reset, so the entries are no longer on disk; the failure text was seen in the run output). The synthetic emails were not logged at that time, so the accounts cannot be identified. The site has no list or search endpoint for accounts. | **Unresolved. Cannot be verified or removed.** A 503 may or may not have prevented the deletion, so it is "up to" 2. |
+| 2026-11-20 | Two manual spike accounts created with curl | 2 | Both deleted; `getUserDetailByEmail` returned 404 afterwards for the second; the first was confirmed by a 200 "Account deleted!" followed by 404 on read. | Resolved |
+| 2026-11-24 | Phase 2 exploration, first run: my script failed before printing the account email (`qa.explore.<random>@example.com`). | 1 | Run output showed an account was created ("Account Created!" reached) but the email was not recorded. | **Unresolved. Cannot be identified or removed.** |
+| 2026-11-24 | Exploration runs 2 to 5 (`qa.explore.50e934bf`, `qa.explore2…5`) | 5 | Each printed `Account deleted!` from the cleanup call (run 2 deleted through the UI). | Resolved |
+| 2026-11-24 | Phase 2 official full run and three smoke runs | 0 | Cumulative cleanup log after all of them: 12 `DELETED`, 3 `ALREADY_ABSENT`, 0 `FAILED`. | Resolved |
+
+Total possibly remaining on the site from our activity: **up to 3** (two from 2026-11-20, one from 2026-11-24). None carries real personal data (synthetic names, `example.com` addresses). Caveat: the cleanup log of the debugging runs earlier on 2026-11-24 was overwritten when it was reset before the official run. No cleanup error appeared in their console output, but that is not verified from the log, so the true number could be higher.
+
+Accounts from the other test runs on 2026-11-20 (before the closure run) were logged as `DELETED` or `ALREADY_ABSENT` except the two above (cumulative log read at 12:05 UTC: DELETED=27, ALREADY_ABSENT=6, FAILED=2).
+

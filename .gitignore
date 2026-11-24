@@ -6,6 +6,11 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Generated output and local secrets
+/reports/
+.env
+*.log
 .env
 .env.*
 !.env.example
