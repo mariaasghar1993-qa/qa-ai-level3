@@ -75,7 +75,7 @@ function resolveAttachment(original: string | undefined, resultsDir: string): st
 /** Repo-relative path when possible, otherwise the path with any user-home segment redacted. */
 function displayPath(p: string, redactor: Redactor): string {
   const rel = path.relative(process.cwd(), path.resolve(p));
-  if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) return rel.replace(/\\/g, '/');
+  if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) return redactor.text(rel.replace(/\\/g, '/'));
   return redactor.text(p.replace(/\\/g, '/'));
 }
 
