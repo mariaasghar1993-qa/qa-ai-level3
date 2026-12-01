@@ -73,7 +73,7 @@ Section numbers follow the assignment (v1.0, issued 18 November 2026). Status wo
 
 | Requirement | Evidence | Status |
 |---|---|---|
-| Schedule + `pull_request` + `workflow_dispatch`; schedule on the default branch | workflow `on:`; A-17 | Defined; the file must reach the default branch for the schedule (**Open**); push triggers exist for `feat/**` |
+| Schedule + `pull_request` + `workflow_dispatch`; schedule on the default branch | workflow `on:`; A-17 | Defined; the file must reach the default branch for the schedule and the manual button (**Open**): `main` still holds the old scaffold without `workflow_dispatch`; cron verified as `0 0 * * *`; push triggers exist for `feat/**` |
 | Collector and RCA with `if: always()`, graceful with missing reports | `continue-on-error` + `if: always()`; CLIs exit 0 with a recorded warning when reports are missing (tested) | Met locally |
 | AI/reporting failures cannot hide the test result; secrets unavailable to untrusted PRs | Test step has no `continue-on-error`; `permissions: contents: read`; AI step skipped on PRs; `persist-credentials: false` | Met (static checks) |
 | Uploads: reports, traces, RCA artifacts | `qa-report-<run id>` with `reports/` and `test-results/`, 14-day retention | Met (static) |

@@ -15,6 +15,8 @@ Written 2026-11-30, updated 2026-12-01 (Phase 4). Every claim below points to a 
 
 These are **push** runs, not pull-request, manual or scheduled runs. They show that the site is reachable from a GitHub-hosted runner (A-16, one observation) and that the always-run RCA stage and artifact capture work on GitHub.
 
+**Re-check on 2026-12-01 (after the request to open the PR and trigger a manual run):** `list_pull_requests` returns **0 pull requests**; the workflow-run list still shows only runs #1 to #3 (no `pull_request`, `workflow_dispatch` or `schedule` event). The available GitHub tools are read-only, so the PR and the manual run could **not** be created from here; I did not use the stored credential to call the API directly. Two verified facts that affect the next steps: (a) the cron in the pushed workflow is `0 0 * * *` (= 05:00 Asia/Karachi, PKT has no daylight saving); (b) GitHub's registered workflow on `main` is still the old scaffold ("Playwright Tests") **without `workflow_dispatch`**, so the "Run workflow" button for the new pipeline, and the schedule, only become available once the new file is on `main` (not merged: it needs your authorization). A pull request from `feat/api-ui-automation` into `main` would run the new workflow from the PR's merge ref, so opening that PR is the way to get a PR run without merging.
+
 | Phase 4 task | Outcome |
 |---|---|
 | Hardening | Type check clean, 116 RCA unit tests pass, workflow lints clean (actionlint), Phase 1 and 2 test files untouched, no secrets or `.env` in the changes, no stray files. No critical defect found. Disclosed: one bounded retry backoff in `src/api/client.ts`; no linter configured |
@@ -76,7 +78,7 @@ Also required: three consecutive smoke runs without unexplained failures, or eve
 **Open items (cannot be completed from this environment, and not claimed):**
 
 1. **Human decisions** on the two FI RCA records and the FI-01 patch. They are recorded as `pending` and are not filled in on your behalf; the command is in `docs/fault-injection.md` (one line per record).
-2. **Pull-request, manual and scheduled runs.** Open a PR from `feat/api-ui-automation` into `main` for a PR run, use "Run workflow" for a manual run, and merge to `main` for the schedule to apply. Add the run URLs here.
+2. **Pull-request, manual and scheduled runs.** Open a PR from `feat/api-ui-automation` into `main` (do not merge) for a PR run; a manual "Run workflow" and the schedule need the new workflow file on `main` (the registered one has no `workflow_dispatch`), i.e. a merge that needs your authorization. Add the run URLs here.
 3. **The controlled-repair PR.** Branches are pushed; open it from the compare link in `docs/evidence/fault-injection/fi-01/pr-draft.md` and have a named reviewer approve.
 
 **Also needed:** two more genuine engineer challenges in the AI log (3 of 5 recorded); rehearse the demo with `docs/demo-guide.md`.
