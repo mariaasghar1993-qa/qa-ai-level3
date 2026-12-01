@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T06:10:54.049Z",
+  "run": {
+    "runUrl": null,
+    "commitSha": "f65870461d71807d0096bb20ae2b7ffbe515dadb",
+    "branch": "feat/api-ui-automation",
+    "startedAt": "2026-11-30T05:58:48.568Z",
+    "workers": 2,
+    "totals": {
+      "expected": 44,
+      "unexpected": 1,
+      "flaky": 0,
+      "skipped": 0
+    }
+  },
+  "status": "OK",
+  "warnings": [],
+  "redactions": {
+    "windows-user-path": 3
+  },
+  "failures": [
+    {
+      "id": "t-62d6781d",
+      "scenarioId": "AE-15",
+      "risk": "P0",
+      "title": "[AE-15][P0] flagship: a new customer searches, buys two products, checks addresses, downloads the invoice and the account is removed",
+      "file": "tests/ui/checkout.spec.ts",
+      "line": 26,
+      "project": "ui",
+      "outcome": "failed",
+      "attempts": 1,
+      "durationMs": 36268,
+      "error": {
+        "message": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/payment_done\\/\\d+$/\nReceived string:  \"https://automationexercise.com/payment\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms\n    23 × locator resolved to <html>…</html>\n       - unexpected value \"https://automationexercise.com/payment\"\n\n\n   at src\\pages\\CheckoutPages.ts:74\n\n  72 |   /** The confirmation page URL ends with the order total (observed, assumptions-log V-45). */\n  73 |   async expectPlaced(): Promise<void> {\n> 74 |     await expect(this.page).toHaveURL(/\\/payment_done\\/\\d+$/);\n     |                             ^\n  75 |     await expect(this.title).toHaveText(/Order Placed!/i);\n  76 |     await expect(this.message).toBeVisible();\n  77 |   }\n    at OrderConfirmationPage.expectPlaced (<user-home>\\Documents\\QA-Projects\\qa-ai-level3\\src\\pages\\CheckoutPages.ts:74:29)\n    at <user-home>\\Documents\\QA-Projects\\qa-ai-level3\\tests\\ui\\checkout.spec.ts:108:30\n    at <user-home>\\Documents\\QA-Projects\\qa-ai-level3\\tests\\ui\\checkout.spec.ts:104:5",
+        "location": "src/pages/CheckoutPages.ts:74"
+      },
+      "failingStep": "[AE-15] place the order with dummy payment details only",
+      "lastActions": [
+        {
+          "call": "Frame.expect",
+          "target": "internal:role=heading[name=\"Payment\"i]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"name-on-card\"s]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"card-number\"s]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"cvc\"s]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"expiry-month\"s]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"expiry-year\"s]"
+        },
+        {
+          "call": "Frame.click",
+          "target": "internal:testid=[data-qa=\"pay-button\"s]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "to.have.url"
+        }
+      ],
+      "annotations": [],
+      "network": [
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/product_details/1",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/1",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/view_cart",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/2",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/view_cart",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/login",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/signup",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/signup",
+          "sameOrigin": true,
+          "status": 302,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/account_created",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/view_cart",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/checkout",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/payment",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/payment",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/api/productsList",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        },
+        {
+          "method": "DELETE",
+          "target": "/api/deleteAccount",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": false
+        }
+      ],
+      "consoleErrors": [
+        {
+          "level": "error",
+          "text": "Refused to apply style from 'https://automationexercise.com/static/css/cart_checkout.css' because its MIME type ('text/html') is not a supported stylesheet MIME type, and strict MIME checking is enabl…[truncated 3]"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        }
+      ],
+      "domExcerpt": null,
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "path": "reports/archive/20261130T0558-baseline/test-results/checkout-Checkout-AE-15-P0-d9fc5--and-the-account-is-removed-ui/test-failed-1.png",
+          "present": true
+        },
+        {
+          "kind": "video",
+          "path": "reports/archive/20261130T0558-baseline/test-results/checkout-Checkout-AE-15-P0-d9fc5--and-the-account-is-removed-ui/video.webm",
+          "present": true
+        },
+        {
+          "kind": "error-context",
+          "path": "reports/archive/20261130T0558-baseline/test-results/checkout-Checkout-AE-15-P0-d9fc5--and-the-account-is-removed-ui/error-context.md",
+          "present": true
+        },
+        {
+          "kind": "trace",
+          "path": "reports/archive/20261130T0558-baseline/test-results/checkout-Checkout-AE-15-P0-d9fc5--and-the-account-is-removed-ui/trace.zip",
+          "present": true
+        }
+      ],
+      "cleanup": [
+        {
+          "status": "DELETED"
+        }
+      ],
+      "rerun": null
+    }
+  ]
+}

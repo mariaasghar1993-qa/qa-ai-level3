@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T12:02:12.303Z",
+  "run": {
+    "runUrl": null,
+    "commitSha": "f65870461d71807d0096bb20ae2b7ffbe515dadb",
+    "branch": "feat/api-ui-automation",
+    "startedAt": "2026-11-30T11:59:06.267Z",
+    "workers": 1,
+    "totals": {
+      "expected": 7,
+      "unexpected": 0,
+      "flaky": 1,
+      "skipped": 0
+    }
+  },
+  "status": "OK",
+  "warnings": [],
+  "redactions": {
+    "windows-user-path": 1
+  },
+  "failures": [
+    {
+      "id": "t-3de9b00c",
+      "scenarioId": "AE-11",
+      "risk": "P0",
+      "title": "[AE-11][P0] two products added from the list appear with correct prices, quantities and totals",
+      "file": "tests/ui/cart.spec.ts",
+      "line": 16,
+      "project": "ui",
+      "outcome": "flaky",
+      "attempts": 2,
+      "durationMs": 22564,
+      "error": {
+        "message": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  locator('#cart_info_table').locator('tbody tr')\nExpected: 2\nReceived: 0\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveCount\" locator('#cart_info_table').locator('tbody tr') with timeout 10000ms\n  - waiting for locator('#cart_info_table').locator('tbody tr')\n    24 × locator resolved to 0 elements\n       - unexpected value \"0\"\n\n\n  23 |     await app.cartModal.viewCart();\n  24 |\n> 25 |     await expect(app.cart.rows).toHaveCount(2);\n     |                                 ^\n  26 |     await app.cart.expectLine({ ...first, quantity: 1 });\n  27 |     await app.cart.expectLine({ ...second, quantity: 1 });\n  28 |   });\n    at <user-home>\\Documents\\QA-Projects\\qa-ai-level3\\tests\\ui\\cart.spec.ts:25:33",
+        "location": "tests/ui/cart.spec.ts:25"
+      },
+      "failingStep": "Test.expect (Expect \"toHaveCount\")",
+      "lastActions": [
+        {
+          "call": "Frame.expect",
+          "target": "#cartModal"
+        },
+        {
+          "call": "Frame.click",
+          "target": "#cartModal >> internal:role=button[name=\"Continue Shopping\"i]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "#cartModal"
+        },
+        {
+          "call": "Frame.click",
+          "target": ".features_items .productinfo >> a.add-to-cart[data-product-id=\"2\"]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "#cartModal"
+        },
+        {
+          "call": "Frame.click",
+          "target": "#cartModal >> internal:role=link[name=\"View Cart\"i]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "to.have.url"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "#cart_info_table >> tbody tr"
+        }
+      ],
+      "annotations": [],
+      "network": [
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/1",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/2",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/view_cart",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/api/productsList",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        }
+      ],
+      "consoleErrors": [
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        }
+      ],
+      "domExcerpt": "```yaml\n- generic [active] [ref=f1e1]:\n  - heading \"This website is under heavy load (queue full)\" [level=2] [ref=f1e2]\n  - paragraph [ref=f1e3]: We're sorry, too many people are accessing this website at the same time. We're working on this problem. Please try again later.\n```",
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "path": "reports/smoke-2/test-results/cart-Cart-AE-11-P0-two-pro-39f93-rices-quantities-and-totals-ui/test-failed-1.png",
+          "present": true
+        },
+        {
+          "kind": "video",
+          "path": "reports/smoke-2/test-results/cart-Cart-AE-11-P0-two-pro-39f93-rices-quantities-and-totals-ui/video.webm",
+          "present": true
+        },
+        {
+          "kind": "error-context",
+          "path": "reports/smoke-2/test-results/cart-Cart-AE-11-P0-two-pro-39f93-rices-quantities-and-totals-ui/error-context.md",
+          "present": true
+        },
+        {
+          "kind": "trace",
+          "path": "reports/smoke-2/test-results/cart-Cart-AE-11-P0-two-pro-39f93-rices-quantities-and-totals-ui/trace.zip",
+          "present": true
+        }
+      ],
+      "cleanup": [],
+      "codeChange": null,
+      "rerun": null
+    }
+  ]
+}

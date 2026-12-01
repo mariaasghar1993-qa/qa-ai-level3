@@ -1,0 +1,39 @@
+﻿* fc0e69f  (HEAD -> fix/rca-t-5a5c24e4) test: restore expected cart line total to unit price x quantity (fix for RCA rca-t-5a5c24e4) (FI Sandbox, 2026-11-30 11:48:47 +0000)
+* a8a620e  (fi/01-script-fault) test: update expected cart line total (FI Sandbox, 2026-11-30 11:40:38 +0000)
+* f0e5b70  (main) baseline: green state before the fault injection (FI Sandbox, 2026-11-30 11:40:15 +0000)
+
+--- git branch --list
+  fi/01-script-fault
+* fix/rca-t-5a5c24e4
+  main
+
+--- Fault commit diff (baseline f0e5b70 -> a8a620e)
+diff --git a/tests/fault-injection/fi01-cart-total.spec.ts b/tests/fault-injection/fi01-cart-total.spec.ts
+index 864cd71..515fda3 100644
+--- a/tests/fault-injection/fi01-cart-total.spec.ts
++++ b/tests/fault-injection/fi01-cart-total.spec.ts
+@@ -15,6 +15,6 @@ test.describe('Fault-injection target: cart arithmetic', () => {
+     await app.details.addToCart(quantity);
+     await app.cartModal.viewCart();
+ 
+-    await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * quantity}`);
++    await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * (quantity + 1)}`);
+   });
+ });
+
+--- Fix commit diff (a8a620e -> fc0e69f)
+diff --git a/tests/fault-injection/fi01-cart-total.spec.ts b/tests/fault-injection/fi01-cart-total.spec.ts
+index 515fda3..864cd71 100644
+--- a/tests/fault-injection/fi01-cart-total.spec.ts
++++ b/tests/fault-injection/fi01-cart-total.spec.ts
+@@ -15,6 +15,6 @@ test.describe('Fault-injection target: cart arithmetic', () => {
+     await app.details.addToCart(quantity);
+     await app.cartModal.viewCart();
+ 
+-    await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * (quantity + 1)}`);
++    await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * quantity}`);
+   });
+ });
+
+--- Baseline vs fix (f0e5b70 -> fc0e69f) for the test file; empty output means the fix restored the baseline line exactly
+(end)

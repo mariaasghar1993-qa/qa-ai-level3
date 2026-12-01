@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T11:48:04.412Z",
+  "bundleStatus": "OK",
+  "totals": {
+    "failures": 1,
+    "byClassification": {
+      "ENVIRONMENT_OR_NETWORK": 1
+    }
+  },
+  "records": [
+    {
+      "rcaId": "rca-t-d3b021c6-f658704",
+      "scenario_id": "FI-02",
+      "test_id": "t-d3b021c6",
+      "test_title": "[FI-02][P1] adding a product from the list shows the added-to-cart confirmation",
+      "classification": "ENVIRONMENT_OR_NETWORK",
+      "confidence": 0.8,
+      "confidence_kind": "heuristic-score-not-calibrated",
+      "status": "HYPOTHESIS_PENDING_REVIEW",
+      "verification": "NOT_VERIFIED",
+      "rerun_policy": {
+        "eligible": false,
+        "reason": "The test declares a deliberate network fault injection; a re-run would fail again by design and only add site traffic."
+      },
+      "business_severity": "MEDIUM",
+      "symptom": "Error: expect(locator).toBeVisible() failed",
+      "first_failure": "Step: Test.expect (Expect \"toBeVisible\"). Error: expect(locator).toBeVisible() failed",
+      "likely_root_cause": "Test-controlled, pending human review: The test intercepted its own request and answered it with a synthetic HTTP error (fault-injection exercise). This is a deliberate test condition: not a product defect and not a real site outage.",
+      "evidence": [
+        {
+          "type": "error",
+          "summary": "Error: expect(locator).toBeVisible() failed (src/pages/ProductsPage.ts:113)",
+          "supports": true
+        },
+        {
+          "type": "network",
+          "summary": "The failing request GET /add_to_cart/1 -> HTTP 503 was answered by the test's own route interception (response header x-fault-injection: FI-02), not by the site.",
+          "supports": true
+        },
+        {
+          "type": "annotation",
+          "summary": "Test annotation fault-injection declares it: FI-02 network: the add_to_cart request is answered with HTTP 503 by page.route (local test context only)",
+          "supports": true
+        },
+        {
+          "type": "trace",
+          "summary": "Trace available for inspection",
+          "path": "reports/fi/fi-02-faulty/test-results/fi02-network-Fault-injecti-a5062--added-to-cart-confirmation-fi/trace.zip",
+          "supports": true
+        },
+        {
+          "type": "screenshot",
+          "summary": "Screenshot at failure",
+          "path": "reports/fi/fi-02-faulty/test-results/fi02-network-Fault-injecti-a5062--added-to-cart-confirmation-fi/test-failed-1.png",
+          "supports": true
+        },
+        {
+          "type": "console",
+          "summary": "Console error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+          "supports": true
+        }
+      ],
+      "alternatives": [
+        {
+          "classification": "TEST_SCRIPT_DEFECT",
+          "hypothesis": "The test or its helper code contains a mistake (wrong expectation, wrong call, runtime error).",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "A server error was recorded in the same test.",
+          "evidenceFor": [],
+          "evidenceAgainst": [
+            "A server error was recorded in the same test."
+          ],
+          "score": 0
+        },
+        {
+          "classification": "LOCATOR_OR_UI_CHANGE",
+          "hypothesis": "The page structure changed or the locator is ambiguous, so the test is looking at the wrong or no element.",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "A server error was recorded; a missing element may be a consequence of an error page.",
+          "evidenceFor": [],
+          "evidenceAgainst": [
+            "A server error was recorded; a missing element may be a consequence of an error page."
+          ],
+          "score": 0
+        },
+        {
+          "classification": "TEST_DATA_OR_STATE",
+          "hypothesis": "The test data or account state is not what the test assumed (duplicate, leftover or missing record).",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "No cleanup failure and no \"already exists\" message.",
+          "evidenceFor": [],
+          "evidenceAgainst": [],
+          "score": 0
+        },
+        {
+          "classification": "TIMING_OR_FLAKINESS",
+          "hypothesis": "The test raced with page or script readiness; it is intermittent rather than consistently wrong.",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "A server error explains the failure better than timing.",
+          "evidenceFor": [],
+          "evidenceAgainst": [
+            "A server error explains the failure better than timing."
+          ],
+          "score": 0
+        },
+        {
+          "classification": "THIRD_PARTY_DEPENDENCY",
+          "hypothesis": "A dependency outside the system under test (ads, fonts, analytics) interfered with the page.",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "No non-blocked third-party request failed and no injected third-party text appears in the failing value.",
+          "evidenceFor": [],
+          "evidenceAgainst": [],
+          "score": 0
+        },
+        {
+          "classification": "PRODUCT_DEFECT",
+          "hypothesis": "The site returned a wrong value or behaved incorrectly although it responded normally.",
+          "assessment": "RULED_OUT",
+          "retainedBy": "evidence",
+          "reasoning": "Injected fault (FI-02 network: the add_to_cart request is answered with HTTP 503 by page.route (local test context only)): a product defect must not be claimed.",
+          "evidenceFor": [],
+          "evidenceAgainst": [
+            "Server errors were recorded, so the page state is not trustworthy evidence of a defect.",
+            "Injected fault (FI-02 network: the add_to_cart request is answered with HTTP 503 by page.route (local test context only)): a product defect must not be claimed."
+          ],
+          "score": 0
+        }
+      ],
+      "unresolved_uncertainty": [
+        "The intercepted response is synthetic, so this run says nothing about the real availability of the site.",
+        "Whether the product should handle a failed add-to-cart request more gracefully is not tested here and is not claimed.",
+        "The tool trusts the annotation and the marker header as written by the test author; a reviewer should confirm in the test code that the interception is local to this test."
+      ],
+      "confidence_notes": [
+        "Capped at 0.8: this is a single observation without an isolated re-run.",
+        "Test-controlled fault: the cause is known from the test's own annotation and the marker header on the response. The score still follows the rubric (single observation); it does not express doubt about the interception."
+      ],
+      "validation": "Run the same test without the injected route and compare the two runs: the control run must pass.",
+      "recommended_action": "This is neither a product defect nor a site outage: the test itself answered the request with an error (route interception). Remove the interception (run without the fault flag); no product or test change is needed. Whether the page should handle a failed add-to-cart gracefully is a separate product question that this exercise does not test.",
+      "reproduction": "npx playwright test tests/fault-injection/fi02-network.spec.ts -g \"FI-02\" --project=fi --workers=1",
+      "owner": "Test author (fault-injection exercise)",
+      "requires_human_approval": true,
+      "provenance": {
+        "analyzer": "deterministic-rules",
+        "analyzerVersion": "1.2.0",
+        "model": null
+      },
+      "run": {
+        "runUrl": null,
+        "commitSha": "f65870461d71807d0096bb20ae2b7ffbe515dadb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T11:47:16.618Z",
+  "bundleStatus": "OK",
+  "totals": {
+    "failures": 1,
+    "byClassification": {
+      "TEST_SCRIPT_DEFECT": 1
+    }
+  },
+  "records": [
+    {
+      "rcaId": "rca-t-5a5c24e4-a8a620e",
+      "scenario_id": "FI-01",
+      "test_id": "t-5a5c24e4",
+      "test_title": "[FI-01][P1] the cart line total equals the unit price times the chosen quantity",
+      "classification": "TEST_SCRIPT_DEFECT",
+      "confidence": 0.85,
+      "confidence_kind": "heuristic-score-not-calibrated",
+      "status": "HYPOTHESIS_PENDING_REVIEW",
+      "verification": "RERUN_SUPPORTS",
+      "rerun_policy": {
+        "eligible": true,
+        "reason": "Eligible for a bounded isolated re-run with fresh test data."
+      },
+      "business_severity": "MEDIUM",
+      "symptom": "Error: expect(locator).toHaveText(expected) failed",
+      "first_failure": "Step: Test.expect (Expect \"toHaveText\"). Error: expect(locator).toHaveText(expected) failed",
+      "likely_root_cause": "Supported by an isolated re-run, pending human review: The failing line was changed after the baseline (commit a8a620e) and its new expectation does not match what the page shows, while the recorded site responses were normal. The change, not the site, is the more likely cause.",
+      "evidence": [
+        {
+          "type": "error",
+          "summary": "Error: expect(locator).toHaveText(expected) failed (tests/fault-injection/fi01-cart-total.spec.ts:18)",
+          "supports": true
+        },
+        {
+          "type": "code-change",
+          "summary": "Code change: Line 18 of tests/fault-injection/fi01-cart-total.spec.ts was last changed by commit a8a620e, which is not part of the baseline main. Commit message: \"test: update expected cart line total\". The line read `await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * quantity}`);` at the baseline and reads `await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * (quantity + 1)}`);` now.",
+          "supports": true
+        },
+        {
+          "type": "trace",
+          "summary": "Trace available for inspection",
+          "path": "reports/fi/fi-01-faulty/test-results/fi01-cart-total-Fault-inje-352fa-e-times-the-chosen-quantity-fi/trace.zip",
+          "supports": true
+        },
+        {
+          "type": "screenshot",
+          "summary": "Screenshot at failure",
+          "path": "reports/fi/fi-01-faulty/test-results/fi01-cart-total-Fault-inje-352fa-e-times-the-chosen-quantity-fi/test-failed-1.png",
+          "supports": true
+        }
+      ],
+      "alternatives": [
+        {
+          "classification": "ENVIRONMENT_OR_NETWORK",
+          "hypothesis": "The site or its CDN returned a server error (HTTP 5xx) for the request the test depended on; this is an environment condition, not a defect in the feature under test.",
+          "assessment": "LESS_LIKELY",
+          "retainedBy": "evidence",
+          "reasoning": "1 earlier server error(s) were recovered from (the same request later succeeded), so they do not explain this failure. Isolated re-run failed 2/2: the failure reproduces, which a transient outage does not explain.",
+          "evidenceFor": [
+            "1 site-503-retry annotation(s): the test already saw the site answer 503 earlier."
+          ],
+          "evidenceAgainst": [
+            "1 earlier server error(s) were recovered from (the same request later succeeded), so they do not explain this failure.",
+            "Isolated re-run failed 2/2: the failure reproduces, which a transient outage does not explain."
+          ],
+          "score": 0.3
+        },
+        {
+          "classification": "PRODUCT_DEFECT",
+          "hypothesis": "The site returned a wrong value or behaved incorrectly although it responded normally.",
+          "assessment": "LESS_LIKELY",
+          "retainedBy": "evidence",
+          "reasoning": "The failing line changed after the baseline (commit a8a620e); a mistake introduced by that change is the simpler explanation. The site is not versioned here, so a site change in the same period cannot be excluded.",
+          "evidenceFor": [
+            "The assertion compared a business value and failed while every recorded site response was non-5xx."
+          ],
+          "evidenceAgainst": [
+            "The failing line changed after the baseline (commit a8a620e); a mistake introduced by that change is the simpler explanation. The site is not versioned here, so a site change in the same period cannot be excluded."
+          ],
+          "score": 0.25
+        },
+        {
+          "classification": "LOCATOR_OR_UI_CHANGE",
+          "hypothesis": "The page structure changed or the locator is ambiguous, so the test is looking at the wrong or no element.",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "No strict-mode or not-found locator error signature.",
+          "evidenceFor": [],
+          "evidenceAgainst": [],
+          "score": 0
+        },
+        {
+          "classification": "TEST_DATA_OR_STATE",
+          "hypothesis": "The test data or account state is not what the test assumed (duplicate, leftover or missing record).",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "No cleanup failure and no \"already exists\" message.",
+          "evidenceFor": [],
+          "evidenceAgainst": [],
+          "score": 0
+        },
+        {
+          "classification": "TIMING_OR_FLAKINESS",
+          "hypothesis": "The test raced with page or script readiness; it is intermittent rather than consistently wrong.",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "No pass on retry and no unexplained timeout was recorded.",
+          "evidenceFor": [],
+          "evidenceAgainst": [],
+          "score": 0
+        },
+        {
+          "classification": "THIRD_PARTY_DEPENDENCY",
+          "hypothesis": "A dependency outside the system under test (ads, fonts, analytics) interfered with the page.",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "No non-blocked third-party request failed and no injected third-party text appears in the failing value.",
+          "evidenceFor": [],
+          "evidenceAgainst": [],
+          "score": 0
+        }
+      ],
+      "unresolved_uncertainty": [
+        "The tool shows that the failing line changed after the baseline; it does not prove which version of the expectation is correct. A reviewer must check the new expectation against the oracle (for example unit price times quantity)."
+      ],
+      "confidence_notes": [
+        "2 agreeing isolated re-runs support this hypothesis: score raised by 0.1."
+      ],
+      "validation": "Check the commit diff for the changed line and re-run the isolated test after the proposed fix.",
+      "recommended_action": "Review the failing line and its recent diff; propose the smallest fix. Do not remove or weaken the assertion.",
+      "reproduction": "npx playwright test tests/fault-injection/fi01-cart-total.spec.ts -g \"FI-01\" --project=fi --workers=1",
+      "owner": "Test author",
+      "requires_human_approval": true,
+      "provenance": {
+        "analyzer": "deterministic-rules",
+        "analyzerVersion": "1.2.0",
+        "model": null
+      },
+      "run": {
+        "runUrl": null,
+        "commitSha": "a8a620e450c148d3622edd08845aabe725cf0d04"
+      }
+    }
+  ]
+}

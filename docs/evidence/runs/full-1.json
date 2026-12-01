@@ -1,0 +1,351 @@
+{
+  "label": "full-1",
+  "recordedAt": "2026-11-30T12:12:02.924Z",
+  "note": "Full suite (api, ui, integration, fi), CI settings (1 worker, 1 retry).",
+  "commit": "f658704",
+  "branch": "feat/api-ui-automation",
+  "workingTreeClean": false,
+  "settings": {
+    "workers": 1,
+    "retries": 1,
+    "ci": true
+  },
+  "stats": {
+    "expected": 46,
+    "unexpected": 0,
+    "flaky": 1,
+    "skipped": 0
+  },
+  "durationMs": 360206,
+  "tests": [
+    {
+      "title": "[AE-22][P1] account lifecycle: create, read, update, delete",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 7506
+    },
+    {
+      "title": "[AE-22][P1] creating an account with an existing email is rejected",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 4612
+    },
+    {
+      "title": "[AE-22][P1] deleting with a wrong password does not remove the account",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 9361
+    },
+    {
+      "title": "[AE-22][P1] reading an unknown email returns the documented not-found message",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1753
+    },
+    {
+      "title": "[AE-06][P0] GET productsList returns a valid, internally consistent catalogue",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1487
+    },
+    {
+      "title": "[AE-10][P1] brandsList agrees with productsList for every product",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 2673
+    },
+    {
+      "title": "[AE-05][P1] verifyLogin accepts valid credentials of a provisioned account",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 3294
+    },
+    {
+      "title": "[AE-05][P1] verifyLogin without email is a documented 400",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1521
+    },
+    {
+      "title": "[AE-03][P0] verifyLogin with an unknown user is a documented 404",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1939
+    },
+    {
+      "title": "[AE-05][P1] verifyLogin with a wrong password for an existing account is rejected",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 4405
+    },
+    {
+      "title": "[AE-23][P1] POST to productsList is not supported (API 2)",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1273
+    },
+    {
+      "title": "[AE-23][P1] PUT to brandsList is not supported (API 4)",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1409
+    },
+    {
+      "title": "[AE-23][P1] DELETE to verifyLogin is not supported (API 9)",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 2963
+    },
+    {
+      "title": "[AE-07][P0] searchProduct \"top\" returns exactly the relevant products",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1971
+    },
+    {
+      "title": "[AE-07][P0] searchProduct \"tshirt\" returns exactly the relevant products",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 2281
+    },
+    {
+      "title": "[AE-07][P0] searchProduct \"jean\" returns exactly the relevant products",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 2056
+    },
+    {
+      "title": "[AE-07][P0] searchProduct is case-insensitive",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 2122
+    },
+    {
+      "title": "[AE-08][P1] searchProduct with no match returns an empty list",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 2229
+    },
+    {
+      "title": "[AE-08][P1] searchProduct without search_product is a documented 400",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1639
+    },
+    {
+      "title": "[AE-18][P1] a review submitted on a product page is acknowledged",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 7137
+    },
+    {
+      "title": "[AE-19][P1] the contact form accepts a message with a file upload",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 4899
+    },
+    {
+      "title": "[AE-19][P1] the contact form without an email is blocked by the browser and nothing is submitted",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 4257
+    },
+    {
+      "title": "[AE-20][P2] subscribing from the home page and from the cart page is acknowledged",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 4439
+    },
+    {
+      "title": "[AE-21][P2] a recommended item can be added to the cart",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 7198
+    },
+    {
+      "title": "[AE-01][P0] a new customer can register through the UI and the stored data matches",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 18193
+    },
+    {
+      "title": "[AE-01][P0] signup without a name is blocked and no account is created",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 5097
+    },
+    {
+      "title": "[AE-02][P0] valid login shows the user name, and logout ends the session",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 11673
+    },
+    {
+      "title": "[AE-03][P0] login with an unknown email is rejected",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 4597
+    },
+    {
+      "title": "[AE-03][P0] login with a wrong password for an existing account is rejected",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 6759
+    },
+    {
+      "title": "[AE-04][P1] registering with an already registered email is rejected",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 5110
+    },
+    {
+      "title": "[AE-11][P0] two products added from the list appear with correct prices, quantities and totals",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 8549
+    },
+    {
+      "title": "[AE-12][P0] quantity 4 gives a line total of four times the unit price",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 6828
+    },
+    {
+      "title": "[AE-12][P0] an unusual but accepted quantity of 10 is calculated correctly",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 7303
+    },
+    {
+      "title": "[AE-13][P0] removing a product leaves the other one intact, and removing the last empties the cart",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 13362
+    },
+    {
+      "title": "[AE-14][P0] a guest cart is still there after logging in",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 19635
+    },
+    {
+      "title": "[AE-06][P0] the product list and a product detail page show the live catalogue data",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 8011
+    },
+    {
+      "title": "[AE-07][P0] searching \"top\" shows exactly the relevant products",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 8014
+    },
+    {
+      "title": "[AE-07][P0] searching \"tshirt\" shows exactly the relevant products",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 6843
+    },
+    {
+      "title": "[AE-08][P1] a search with no match shows the results heading and zero products",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 5882
+    },
+    {
+      "title": "[AE-08][P1] an empty search shows the full catalogue, not an empty result",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 9477
+    },
+    {
+      "title": "[AE-09][P1] each sub-category page shows its own heading and only its own products",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 10897
+    },
+    {
+      "title": "[AE-10][P1] each brand page shows its own heading and only that brand's products",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 8723
+    },
+    {
+      "title": "[AE-15][P0] flagship: a new customer searches, buys two products, checks addresses, downloads the invoice and the account is removed",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 30691
+    },
+    {
+      "title": "[AE-16][P0] checkout shows the registered address as delivery and billing address, and the API agrees",
+      "project": "ui",
+      "status": "flaky",
+      "attempts": 2,
+      "durationMs": 40851
+    },
+    {
+      "title": "[AE-24][P1] product catalogue shown in the UI equals the API data",
+      "project": "integration",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 9501
+    },
+    {
+      "title": "[FI-01][P1] the cart line total equals the unit price times the chosen quantity",
+      "project": "fi",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 10569
+    },
+    {
+      "title": "[FI-02][P1] adding a product from the list shows the added-to-cart confirmation",
+      "project": "fi",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 7733
+    }
+  ]
+}

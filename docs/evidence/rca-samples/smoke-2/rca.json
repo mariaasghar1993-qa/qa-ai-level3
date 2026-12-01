@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T12:02:15.393Z",
+  "bundleStatus": "OK",
+  "totals": {
+    "failures": 1,
+    "byClassification": {
+      "ENVIRONMENT_OR_NETWORK": 1
+    }
+  },
+  "records": [
+    {
+      "rcaId": "rca-t-3de9b00c-f658704",
+      "scenario_id": "AE-11",
+      "test_id": "t-3de9b00c",
+      "test_title": "[AE-11][P0] two products added from the list appear with correct prices, quantities and totals",
+      "classification": "ENVIRONMENT_OR_NETWORK",
+      "confidence": 0.8,
+      "confidence_kind": "heuristic-score-not-calibrated",
+      "status": "HYPOTHESIS_PENDING_REVIEW",
+      "verification": "NOT_VERIFIED",
+      "rerun_policy": {
+        "eligible": false,
+        "reason": "The test already passed on a Playwright retry; that retry is the re-execution evidence."
+      },
+      "business_severity": "HIGH",
+      "symptom": "Error: expect(locator).toHaveCount(expected) failed",
+      "first_failure": "Step: Test.expect (Expect \"toHaveCount\"). Error: expect(locator).toHaveCount(expected) failed",
+      "likely_root_cause": "Provisional, not confirmed: The site or its CDN returned a server error (HTTP 5xx) for the request the test depended on; this is an environment condition, not a defect in the feature under test.",
+      "evidence": [
+        {
+          "type": "error",
+          "summary": "Error: expect(locator).toHaveCount(expected) failed (tests/ui/cart.spec.ts:25)",
+          "supports": true
+        },
+        {
+          "type": "network",
+          "summary": "Site answered GET /view_cart -> HTTP 503 before the failing assertion.",
+          "supports": true
+        },
+        {
+          "type": "trace",
+          "summary": "Trace available for inspection",
+          "path": "reports/smoke-2/test-results/cart-Cart-AE-11-P0-two-pro-39f93-rices-quantities-and-totals-ui/trace.zip",
+          "supports": true
+        },
+        {
+          "type": "screenshot",
+          "summary": "Screenshot at failure",
+          "path": "reports/smoke-2/test-results/cart-Cart-AE-11-P0-two-pro-39f93-rices-quantities-and-totals-ui/test-failed-1.png",
+          "supports": true
+        },
+        {
+          "type": "console",
+          "summary": "Console error: Failed to load resource: the server responded with a status of 503 ()",
+          "supports": true
+        }
+      ],
+      "alternatives": [
+        {
+          "classification": "TIMING_OR_FLAKINESS",
+          "hypothesis": "The test raced with page or script readiness; it is intermittent rather than consistently wrong.",
+          "assessment": "PLAUSIBLE_UNRESOLVED",
+          "retainedBy": "evidence",
+          "reasoning": "A server error explains the failure better than timing.",
+          "evidenceFor": [
+            "The test failed and then passed on retry (2 attempts)."
+          ],
+          "evidenceAgainst": [
+            "A server error explains the failure better than timing."
+          ],
+          "score": 0.7
+        },
+        {
+          "classification": "PRODUCT_DEFECT",
+          "hypothesis": "The site returned a wrong value or behaved incorrectly although it responded normally.",
+          "assessment": "PLAUSIBLE_UNRESOLVED",
+          "retainedBy": "policy",
+          "reasoning": "Kept by decision H-14: a 5xx from the site could itself be a site-side defect (capacity or an unhandled error). Test evidence cannot decide that; it needs isolated re-runs and site-owner or health evidence.",
+          "evidenceFor": [],
+          "evidenceAgainst": [
+            "Server errors were recorded, so the page state is not trustworthy evidence of a defect."
+          ],
+          "score": 0
+        },
+        {
+          "classification": "TEST_SCRIPT_DEFECT",
+          "hypothesis": "The test or its helper code contains a mistake (wrong expectation, wrong call, runtime error).",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "A server error was recorded in the same test.",
+          "evidenceFor": [],
+          "evidenceAgainst": [
+            "A server error was recorded in the same test."
+          ],
+          "score": 0
+        },
+        {
+          "classification": "LOCATOR_OR_UI_CHANGE",
+          "hypothesis": "The page structure changed or the locator is ambiguous, so the test is looking at the wrong or no element.",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "A server error was recorded; a missing element may be a consequence of an error page.",
+          "evidenceFor": [],
+          "evidenceAgainst": [
+            "A server error was recorded; a missing element may be a consequence of an error page."
+          ],
+          "score": 0
+        },
+        {
+          "classification": "TEST_DATA_OR_STATE",
+          "hypothesis": "The test data or account state is not what the test assumed (duplicate, leftover or missing record).",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "No cleanup failure and no \"already exists\" message.",
+          "evidenceFor": [],
+          "evidenceAgainst": [],
+          "score": 0
+        },
+        {
+          "classification": "THIRD_PARTY_DEPENDENCY",
+          "hypothesis": "A dependency outside the system under test (ads, fonts, analytics) interfered with the page.",
+          "assessment": "NOT_SUPPORTED",
+          "retainedBy": "evidence",
+          "reasoning": "No non-blocked third-party request failed and no injected third-party text appears in the failing value.",
+          "evidenceFor": [],
+          "evidenceAgainst": [],
+          "score": 0
+        }
+      ],
+      "unresolved_uncertainty": [
+        "No isolated re-run: The test already passed on a Playwright retry; that retry is the re-execution evidence.",
+        "It is not known whether the test traffic itself (parallel workers) contributed to the site being overloaded.",
+        "No independent site-health data exists for the time of the failure.",
+        "Whether the 5xx is a site-side defect rather than a transient condition cannot be decided from this evidence."
+      ],
+      "confidence_notes": [
+        "Capped at 0.8: this is a single observation without an isolated re-run."
+      ],
+      "validation": "Re-run the isolated test 3 times with one worker and compare with the recorded HTTP error.",
+      "recommended_action": "Do not change the test yet. Re-run the failing test in isolation; if it passes, record it as a transient site error. If it keeps failing, treat the cause as unverified and escalate. Whether a test should guard against 5xx on non-repeatable steps (payment, signup) is a human decision.",
+      "reproduction": "npx playwright test tests/ui/cart.spec.ts -g \"AE-11\" --project=ui --workers=1",
+      "owner": "QA lead (environment)",
+      "requires_human_approval": true,
+      "provenance": {
+        "analyzer": "deterministic-rules",
+        "analyzerVersion": "1.2.0",
+        "model": null
+      },
+      "run": {
+        "runUrl": null,
+        "commitSha": "f65870461d71807d0096bb20ae2b7ffbe515dadb"
+      }
+    }
+  ]
+}

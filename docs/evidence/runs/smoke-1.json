@@ -1,0 +1,78 @@
+{
+  "label": "smoke-1",
+  "recordedAt": "2026-11-30T11:59:03.717Z",
+  "note": "Smoke subset (--project=api --project=ui --grep @smoke), CI settings (1 worker, 1 retry), consecutive run 1 of 3.",
+  "commit": "f658704",
+  "branch": "feat/api-ui-automation",
+  "workingTreeClean": false,
+  "settings": {
+    "workers": 1,
+    "retries": 1,
+    "ci": true
+  },
+  "stats": {
+    "expected": 8,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "durationMs": 58207,
+  "tests": [
+    {
+      "title": "[AE-06][P0] GET productsList returns a valid, internally consistent catalogue",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1713
+    },
+    {
+      "title": "[AE-03][P0] verifyLogin with an unknown user is a documented 404",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1556
+    },
+    {
+      "title": "[AE-07][P0] searchProduct \"top\" returns exactly the relevant products",
+      "project": "api",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 1700
+    },
+    {
+      "title": "[AE-02][P0] valid login shows the user name, and logout ends the session",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 14744
+    },
+    {
+      "title": "[AE-03][P0] login with an unknown email is rejected",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 5466
+    },
+    {
+      "title": "[AE-11][P0] two products added from the list appear with correct prices, quantities and totals",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 11718
+    },
+    {
+      "title": "[AE-06][P0] the product list and a product detail page show the live catalogue data",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 10339
+    },
+    {
+      "title": "[AE-07][P0] searching \"top\" shows exactly the relevant products",
+      "project": "ui",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 7092
+    }
+  ]
+}

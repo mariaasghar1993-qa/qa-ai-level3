@@ -1,0 +1,127 @@
+{
+  "generatedAt": "2026-12-01T09:52:33.177Z",
+  "runs": [
+    {
+      "label": "fi-01-faulty",
+      "total": 1,
+      "passedFirstAttempt": 0,
+      "flaky": 0,
+      "failed": 1,
+      "skipped": 0,
+      "durationSeconds": 24.7
+    },
+    {
+      "label": "fi-01-fixed",
+      "total": 1,
+      "passedFirstAttempt": 1,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 11.8
+    },
+    {
+      "label": "fi-02-faulty",
+      "total": 1,
+      "passedFirstAttempt": 0,
+      "flaky": 0,
+      "failed": 1,
+      "skipped": 0,
+      "durationSeconds": 20.4
+    },
+    {
+      "label": "fi-control-before",
+      "total": 2,
+      "passedFirstAttempt": 2,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 21
+    },
+    {
+      "label": "full-1",
+      "total": 47,
+      "passedFirstAttempt": 46,
+      "flaky": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 360.2
+    },
+    {
+      "label": "smoke-1",
+      "total": 8,
+      "passedFirstAttempt": 8,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 58.2
+    },
+    {
+      "label": "smoke-2",
+      "total": 8,
+      "passedFirstAttempt": 7,
+      "flaky": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 90.7
+    },
+    {
+      "label": "smoke-3",
+      "total": 8,
+      "passedFirstAttempt": 8,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 66.1
+    }
+  ],
+  "totals": {
+    "runs": 6,
+    "tests": 74,
+    "firstAttemptPassRate": 97.3,
+    "eventualPassRate": 100,
+    "flakyRate": 2.7,
+    "meanDurationSeconds": 101.3
+  },
+  "injections": [
+    {
+      "id": "FI-01",
+      "expected": "TEST_SCRIPT_DEFECT",
+      "actual": "TEST_SCRIPT_DEFECT",
+      "correct": true,
+      "confidence": 0.85,
+      "firstClassificationSeconds": 2.4,
+      "reviewReadySeconds": 165.1,
+      "humanDecision": "pending",
+      "repair": {
+        "filesChanged": 1,
+        "linesAdded": 1,
+        "linesRemoved": 1
+      }
+    },
+    {
+      "id": "FI-02",
+      "expected": "ENVIRONMENT_OR_NETWORK",
+      "actual": "ENVIRONMENT_OR_NETWORK",
+      "correct": true,
+      "confidence": 0.8,
+      "firstClassificationSeconds": 3,
+      "reviewReadySeconds": 496,
+      "humanDecision": "pending",
+      "repair": {
+        "filesChanged": 0,
+        "linesAdded": 0,
+        "linesRemoved": 0
+      }
+    }
+  ],
+  "rcaAccuracyOnKnownInjections": {
+    "correct": 2,
+    "total": 2
+  },
+  "limits": [
+    "RCA accuracy is measured on only two injected faults whose expected category was written before the analysis. It says nothing about accuracy on unseen failures.",
+    "Time to triage is the machine part only (audit-log timestamps): the first-classification time is pure tool time; the elapsed time to the last audit entry also contains waiting for the human-invoked AI step and for isolated re-runs. Human review time is reported as pending until a reviewer records a decision.",
+    "Runs whose label ends in \"-faulty\" were made to fail on purpose; they are listed but excluded from the pass, flaky and duration figures.",
+    "Pass and flaky rates come from a public third-party site that returns intermittent 503 responses; they describe this environment, not product quality."
+  ]
+}
