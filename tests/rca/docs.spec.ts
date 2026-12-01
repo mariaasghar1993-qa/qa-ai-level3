@@ -58,7 +58,7 @@ test.describe('Skills, agents and docs stay consistent with the code', () => {
 
   test('[RCA] the fault-injection, scorecard, submission and demo documents exist and keep their honesty statements', async () => {
     for (const f of ['docs/fault-injection.md', 'docs/quality-scorecard.md', 'docs/submission-pack.md', 'docs/demo-guide.md', 'docs/evidence-index.md', 'docs/evidence/scorecard.json', 'docs/evidence/fault-injection/fi-01/repair.patch', 'docs/evidence/fault-injection/fi-01/pr-draft.md']) expect(existsSync(f), f).toBe(true);
-    expect(read('docs/evidence/fault-injection/fi-01/pr-draft.md')).toMatch(/NOT OPENED/);
+    expect(read('docs/evidence/fault-injection/fi-01/pr-draft.md')).toMatch(/PR #1 is OPEN, not merged/);
     expect(read('docs/quality-scorecard.md')).toContain('Not measured at all');
     const fi = read('docs/fault-injection.md');
     expect(fi).toContain('FI-01');

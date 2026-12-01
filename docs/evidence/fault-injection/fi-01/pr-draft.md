@@ -1,9 +1,9 @@
-# PR draft (NOT OPENED): fix FI-01 expected cart line total
+# PR draft and record (PR #1 opened, not merged): fix FI-01 expected cart line total
 
-> **Status (2026-12-01): branches pushed, PR NOT OPENED.** The two real branches exist on GitHub. Opening the PR needs GitHub write access that is not available from this environment (no `gh` CLI and no pull-request tool), so it was not created. Nothing here has been signed off by a human reviewer.
+> **Status (2026-12-01 10:28 UTC): PR #1 is OPEN, not merged.** The PR (https://github.com/mariaasghar1993-qa/qa-ai-level3/pull/1) was opened by the engineer from the branches below; no CI checks ran on it (see the CI note). Nothing here has been signed off by a human reviewer.
 
 - **Branches (pushed):** `fi/01-script-fault` (fault commit `9357fdf`, message "test: update expected cart line total") and `fix/rca-t-5a5c24e4` (repair commit `7d2c16a`). Both are based on feature-branch commit `e1de21b`.
-- **Open the PR in one click:** https://github.com/mariaasghar1993-qa/qa-ai-level3/compare/fi/01-script-fault...fix/rca-t-5a5c24e4?expand=1 (base `fi/01-script-fault`, head `fix/rca-t-5a5c24e4`).
+- **PR (opened by the engineer):** https://github.com/mariaasghar1993-qa/qa-ai-level3/pull/1 (compare view: https://github.com/mariaasghar1993-qa/qa-ai-level3/compare/fi/01-script-fault...fix/rca-t-5a5c24e4)
 - **Verified on the real commits:** `git diff e1de21b 7d2c16a -- tests/fault-injection/fi01-cart-total.spec.ts` is empty, i.e. the repair restores the correct file byte-for-byte; `npm run typecheck` is clean on the fix branch. The failing and passing test runs were recorded earlier on identical file content (`docs/evidence/runs/fi-01-faulty.json`, `fi-01-fixed.json`); they were not repeated on the real commits to avoid extra site traffic.
 - **CI note:** the workflow's `pull_request` trigger only covers PRs into `main`/`master`, and the push trigger only covers `feat/**`, so a PR into `fi/01-script-fault` would not start a run by itself.
 - **Base:** `fi/01-script-fault` (a deliberately faulted branch; this PR is the controlled-repair demonstration, so it is **never** merged into `main`)
@@ -47,4 +47,4 @@ git apply docs\evidence\fault-injection\fi-01\repair.patch   # repair commit 7d2
 git push origin fi/01-script-fault fix/rca-t-5a5c24e4
 ```
 
-**Remaining (needs GitHub write access I do not have):** open the PR from the compare link above with the title and body in this file; a named reviewer approves; nothing is merged automatically.
+**Remaining (needs a named reviewer):** PR #1 is open at https://github.com/mariaasghar1993-qa/qa-ai-level3/pull/1 (no CI checks by design, not merged). The reviewer approves or rejects it; nothing is merged automatically.

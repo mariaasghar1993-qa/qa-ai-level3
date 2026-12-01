@@ -21,7 +21,7 @@ Strategy, traceability, assumptions and the AI log are in [docs/](./docs).
 | Latest full run (2026-11-30, CI settings) | **47 tests: 46 passed first time, 0 failed, 1 flaky** (AE-16, site 503 on `POST /login`, passed on retry), 360 s. |
 | Quality scorecard (3G) | `npm run scorecard` → `docs/quality-scorecard.md`: computed from recorded runs; RCA accuracy 2/2 on the two injected faults only. |
 | Submission pack and demo (3G, Phase 4) | `docs/submission-pack.md` (status, mandatory gates, gaps), `docs/evidence-index.md` (requirement → evidence), `docs/demo-guide.md` (10-minute outline, 20-minute run-sheet, Q and A). |
-| Phase 4 status | **COMPLETE for everything possible in this environment** (2026-12-01). Open and not claimed: human decisions on the two FI RCA records and the FI-01 patch (recorded as `pending`); the controlled-repair PR (branches `fi/01-script-fault` and `fix/rca-t-5a5c24e4` are pushed, compare link in `docs/evidence/fault-injection/fi-01/pr-draft.md`); PR, manual and scheduled workflow runs. Details: `docs/submission-pack.md` sections 0 and 5. Not done by choice: FI-03 (stretch), a CI AI provider (none approved), a linter. |
+| Phase 4 status | **READY FOR SUBMISSION with documented exceptions** (2026-12-01, verified on GitHub). PRs #1 (FI-01 repair) and #2 (feature branch) are open and not merged; pull-request run #4 is green. Pending and not claimed: human decisions on the two FI RCA records and the FI-01 patch, reviewer approval of PR #1, any manual or scheduled run (both need the workflow on `main`). Details: `docs/submission-pack.md` section 0. Not done by choice: FI-03 (stretch), a CI AI provider (none approved), a linter. |
 
 ## Setup
 
