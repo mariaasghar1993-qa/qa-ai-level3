@@ -1,27 +1,138 @@
-name: Playwright Tests
+name: QA pipeline
+
+# Triggers required by the assignment: pull request, manual run, and a daily schedule.
+# GitHub schedules use UTC. Pakistan Standard Time is UTC+5 with no daylight saving,
+# so 05:00 Asia/Karachi = 00:00 UTC.
 on:
-  push:
-    branches: [ main, master ]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
+  # Lets a push to a feature branch produce a real run (artifacts, RCA stage). Documentation-only pushes are skipped to avoid needless site traffic.
+  push:
+    branches: ['feat/**']
+    paths-ignore: ['docs/**', '**/*.md']
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'smoke = @smoke subset, full = all API, UI and integration tests'
+        type: choice
+        options: [smoke, full]
+        default: smoke
+  schedule:
+    - cron: '0 0 * * *'
+
+# Least privilege: the pipeline only reads the repository. No step can push, merge or edit issues.
+permissions:
+  contents: read
+
 jobs:
-  test:
-    timeout-minutes: 60
+  # Fast checks with no browser and no traffic to the public site.
+  checks:
+    name: Type check and RCA unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:rca
+
+  site-tests:
+    name: API and UI tests, RCA, reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    # One run at a time against the public site; queued runs wait instead of adding load.
+    concurrency:
+      group: site-tests
+      cancel-in-progress: false
+    env:
+      CI: 'true'
+      # Pull requests, feature-branch pushes and manual "smoke" runs use the small subset; the schedule runs everything.
+      SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || (github.event_name == 'schedule' && 'full' || 'smoke') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # Full history so the RCA can tell which commit changed a failing line (git blame is wrong on a shallow clone).
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      # The test step decides the job result. Every later step is wrapped so it can never change it.
+      - name: Run Playwright tests
+        id: tests
+        run: |
+          if [ "$SUITE" = "smoke" ]; then
+            npx playwright test --project=api --project=ui --grep @smoke
+          else
+            npx playwright test --project=api --project=ui --project=integration
+          fi
+
+      # ---- RCA stages: always run, never fail the pipeline ----
+      - name: RCA collect (redacted evidence bundle)
+        if: always()
+        continue-on-error: true
+        env:
+          # For pull requests the base commit is the known-good revision; elsewhere no baseline is claimed.
+          RCA_BASELINE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+        run: npm run rca:collect
+
+      # Bounded isolated re-runs: trusted events only, failures only. Checkout/payment scenarios are excluded by config/rca-policy.json.
+      - name: RCA isolated re-run (trusted events only)
+        if: always() && steps.tests.outcome == 'failure' && github.event_name != 'pull_request'
+        continue-on-error: true
+        run: npm run rca:rerun
+
+      - name: RCA analyze (rule-based classification)
+        if: always()
+        continue-on-error: true
+        run: npm run rca:analyze
+
+      # No AI provider is approved, so this step records a skip. The secret is exposed to this one step only,
+      # never to the test steps (so it cannot appear in traces) and never on pull requests.
+      - name: RCA AI hypothesis (disabled unless a provider is approved)
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: npm run rca:ai
+
+      - name: Job summary
+        if: always()
+        continue-on-error: true
+        env:
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+        run: |
+          {
+            echo "## Test result: $TEST_OUTCOME (suite: $SUITE)"
+            echo
+            if [ -f reports/rca/rca.md ]; then
+              echo "RCA below is rule-based and pending human review. It is a hypothesis, not a confirmed root cause."
+              echo
+              head -c 100000 reports/rca/rca.md
+            else
+              echo "RCA report is unavailable for this run. The test result above is unaffected."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Playwright HTML, JSON and JUnit reports, RCA files, traces, screenshots and videos (failures only).
+      # Test data is synthetic and no secret is available to the test steps.
+      - name: Upload reports and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report-${{ github.run_id }}
+          path: |
+            reports/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 14
