@@ -80,12 +80,9 @@ npm run rca:review '--' --out docs\evidence\fault-injection\fi-02 --id rca-t-d3b
 - A genuine **site 503** happened during the FI-01 faulty run and was absorbed by the API client retry; the RCA listed it as evidence and set it aside.
 - I twice used `--reporter=...` on the command line, which replaces the configured JSON reporter (V-59), producing stale or missing reports; the affected summaries were deleted and the runs repeated.
 
-## Replay in the real repository (after you approve commits)
+## Replay in the real repository (done 2026-12-01, without a PR)
 
-1. Commit the Phase 3 work on `feat/api-ui-automation` (separate decision).
-2. `git switch -c fi/01-script-fault`; change line 18 of `tests/fault-injection/fi01-cart-total.spec.ts` to `unitPrice * (quantity + 1)`; commit with a neutral message.
-3. `$env:WORKERS=1; $env:RETRIES=0; npx playwright test --project=fi --grep FI-01` (fails), then collect and analyze with the real baseline: `npx tsx tools/rca/collect-cli.ts --baseline feat/api-ui-automation` followed by `npm run rca:analyze`.
-4. `git switch -c fix/rca-t-5a5c24e4`, restore the line, commit, run the test again (passes). Open a pull request for human review; nothing is merged automatically.
+The branch flow was replayed on the real repository: `fi/01-script-fault` (fault commit `9357fdf`, neutral message) and `fix/rca-t-5a5c24e4` (repair commit `7d2c16a`, made by applying `repair.patch`), both based on feature-branch commit `e1de21b` and pushed to `origin`. The repaired file is byte-identical to the correct file (`git diff e1de21b 7d2c16a -- tests/fault-injection/fi01-cart-total.spec.ts` is empty) and `npm run typecheck` is clean on the fix branch. The failing and passing **test runs** are still the ones recorded in the sandbox rehearsal (same file content); they were not repeated on the real commits. The pull request itself is **not opened**: no GitHub write tool is available here. Use the compare link in `docs/evidence/fault-injection/fi-01/pr-draft.md`.
 
 ## Evidence index
 

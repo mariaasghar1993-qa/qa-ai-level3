@@ -1,8 +1,11 @@
 # PR draft (NOT OPENED): fix FI-01 expected cart line total
 
-> **Status: draft only.** No branch has been pushed and no pull request exists. It needs your approval to commit, push and open. Nothing here has been signed off by a human reviewer.
+> **Status (2026-12-01): branches pushed, PR NOT OPENED.** The two real branches exist on GitHub. Opening the PR needs GitHub write access that is not available from this environment (no `gh` CLI and no pull-request tool), so it was not created. Nothing here has been signed off by a human reviewer.
 
-- **Proposed head branch:** `fix/rca-t-5a5c24e4` (based on `fi/01-script-fault`)
+- **Branches (pushed):** `fi/01-script-fault` (fault commit `9357fdf`, message "test: update expected cart line total") and `fix/rca-t-5a5c24e4` (repair commit `7d2c16a`). Both are based on feature-branch commit `e1de21b`.
+- **Open the PR in one click:** https://github.com/mariaasghar1993-qa/qa-ai-level3/compare/fi/01-script-fault...fix/rca-t-5a5c24e4?expand=1 (base `fi/01-script-fault`, head `fix/rca-t-5a5c24e4`).
+- **Verified on the real commits:** `git diff e1de21b 7d2c16a -- tests/fault-injection/fi01-cart-total.spec.ts` is empty, i.e. the repair restores the correct file byte-for-byte; `npm run typecheck` is clean on the fix branch. The failing and passing test runs were recorded earlier on identical file content (`docs/evidence/runs/fi-01-faulty.json`, `fi-01-fixed.json`); they were not repeated on the real commits to avoid extra site traffic.
+- **CI note:** the workflow's `pull_request` trigger only covers PRs into `main`/`master`, and the push trigger only covers `feat/**`, so a PR into `fi/01-script-fault` would not start a run by itself.
 - **Base:** `fi/01-script-fault` (a deliberately faulted branch; this PR is the controlled-repair demonstration, so it is **never** merged into `main`)
 - **Patch:** `repair.patch` in this folder (1 file, +1/-1 line; verified to apply cleanly to the faulty file and to restore it byte-for-byte)
 - **RCA record:** `rca-t-5a5c24e4-a8a620e` (`rca.md` in this folder): `TEST_SCRIPT_DEFECT`, heuristic score 0.85 (not a probability), two isolated re-runs failed 0/2, the failing line was last changed by the fault commit, which is not part of the baseline.
@@ -33,17 +36,15 @@
 - [ ] `npm run typecheck` and the isolated test pass on the branch in CI.
 - [ ] Decision recorded with `rca:review` (see `docs/fault-injection.md`): approve / reject / request changes.
 
-## How to create it after approval (not executed)
+## What was done and what remains
 
-The sandbox commit IDs (`a8a620e`, `fc0e69f`) belong to a throw-away repository and will differ on the real branch. Follow "Replay in the real repository" in `docs/fault-injection.md`, then:
+The sandbox commit IDs (`a8a620e`, `fc0e69f`) in `git-history.txt` belong to the earlier rehearsal. The real branches were created with the commands below (done 2026-12-01):
 
 ```powershell
-git switch fi/01-script-fault          # after committing the fault with a neutral message
+git switch -c fi/01-script-fault      # fault commit 9357fdf (neutral message)
 git switch -c fix/rca-t-5a5c24e4
-git apply docs\evidence\fault-injection\fi-01\repair.patch
-git add tests\fault-injection\fi01-cart-total.spec.ts
-git commit -m "test: restore expected cart line total to unit price x quantity (fix for RCA rca-t-5a5c24e4)"
-git push -u origin fix/rca-t-5a5c24e4  # only with your approval
+git apply docs\evidence\fault-injection\fi-01\repair.patch   # repair commit 7d2c16a
+git push origin fi/01-script-fault fix/rca-t-5a5c24e4
 ```
 
-Open the PR in the GitHub UI with the title and body above, base `fi/01-script-fault`. A named reviewer approves; nothing is merged automatically.
+**Remaining (needs GitHub write access I do not have):** open the PR from the compare link above with the title and body in this file; a named reviewer approves; nothing is merged automatically.

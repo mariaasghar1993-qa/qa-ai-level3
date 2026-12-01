@@ -1,15 +1,15 @@
 # Evidence index: assignment requirement → implementation → evidence
 
-Section numbers follow the assignment (v1.0, issued 18 November 2026). Status words: **Met** = implemented and verified; **Met locally** = verified only on this machine; **Partial**; **Open** = needs your action; **Not done**. No scores are claimed. The index was prepared on 2026-12-01 and nothing in it is committed or pushed.
+Section numbers follow the assignment (v1.0, issued 18 November 2026). Status words: **Met** = implemented and verified; **Met locally** = verified only on this machine; **Partial**; **Open** = needs your action; **Not done**. No scores are claimed. The index was prepared on 2026-12-01 and updated the same day after the push; the work is committed on `feat/api-ui-automation` and the CI evidence is in `docs/submission-pack.md` section 0.
 
 ## Section 2: outcomes and acceptance gates
 
 | Requirement | Implementation | Evidence | Status |
 |---|---|---|---|
-| Functioning Git repository, repeatable local and CI execution | `README.md`, `package.json`, `playwright.config.ts`, `.github/workflows/playwright.yml` | Full run `docs/evidence/runs/full-1.json`; CI-equivalent local runs V-63, V-66, V-67 | **Met locally**; CI never ran on GitHub (**Open**) |
+| Functioning Git repository, repeatable local and CI execution | `README.md`, `package.json`, `playwright.config.ts`, `.github/workflows/playwright.yml` | Full run `docs/evidence/runs/full-1.json`; CI-equivalent local runs V-63, V-66, V-67 | **Met**: two GitHub-hosted push runs (#2, #3) install, type-check and test from a clean checkout; the full suite ran locally |
 | At least 18 UI scenarios in six areas, 6 negative/edge, 8 API checks | `tests/ui/*`, `tests/api/*` | `docs/traceability-matrix.md` sections 5 to 7: 20 scenario ids / 25 UI tests, 8 negative/edge; 19 API tests | **Met** |
 | Traceability, risk prioritization, assertions beyond page visibility | Matrix and strategy; titles carry `[AE-nn][Pn]`, tags carry id, risk and layer | `docs/test-strategy.md`, `docs/traceability-matrix.md` | **Met** |
-| Scheduled CI 05:00 Asia/Karachi and on PRs; per-run RCA artifact even on failure | Cron `0 0 * * *` (= 05:00 PKT), `pull_request`, `workflow_dispatch`; RCA steps `if: always()`; artifact `qa-report-<run id>` | `tests/rca/workflow.ci.spec.ts` (10 tests), actionlint clean, A-17 (schedule needs the default branch) | **Defined and statically verified; no GitHub run** (**Open**) |
+| Scheduled CI 05:00 Asia/Karachi and on PRs; per-run RCA artifact even on failure | Cron `0 0 * * *` (= 05:00 PKT), `pull_request`, `workflow_dispatch`; RCA steps `if: always()`; artifact `qa-report-<run id>` | `tests/rca/workflow.ci.spec.ts` (10 tests), actionlint clean, A-17 (schedule needs the default branch) | **Defined, statically verified, and run on GitHub as push runs** (run #3 green, artifact `qa-report-46623611686`); **no PR, manual or scheduled run yet** (**Open**) |
 | Two controlled fault injections (one genuine failure classification, one non-product), with evidence and human review | FI-01, FI-02 | `docs/fault-injection.md`, `docs/evidence/fault-injection/` | Run and classified (**Met**); **human review pending** (**Open**) |
 | AI-agent design: tool/skill definitions, guardrails, structured RCA, thresholds, audit logs | `skills/`, `agents/`, `docs/ai-policy.md`, `docs/rca-schema.json`, `tools/rca/audit.ts` | `skills/rca.md` (thresholds), `audit.jsonl` in every RCA folder | **Met** (roles are contracts; not all are automated services, H-18) |
 | Repeatability: three consecutive smoke runs without unexplained failures, or every failure documented and triaged | `npm run test:smoke` (8 tests: `--project=api --project=ui --grep @smoke`) | `docs/evidence/runs/smoke-1.json` to `smoke-3.json`, `docs/evidence/rca-samples/smoke-2/`, V-66 | **Met in the "documented and triaged" sense**: 8/8, 7 + 1 flaky (AE-11, site 503), 8/8. Not three clean runs |
@@ -19,7 +19,7 @@ Section numbers follow the assignment (v1.0, issued 18 November 2026). Status wo
 | Deliverable | Evidence | Status |
 |---|---|---|
 | Fault injections | `docs/fault-injection.md` | Met (human decisions pending) |
-| Controlled repair PR | `docs/evidence/fault-injection/fi-01/repair.patch` (verified), `pr-draft.md`, `fi-01-fixed.json` | **Repair validated; the PR itself is not opened** (needs push + named reviewer, **Open**) |
+| Controlled repair PR | `docs/evidence/fault-injection/fi-01/repair.patch` (verified), `pr-draft.md`, `fi-01-fixed.json` | **Repair validated; real branches pushed (`9357fdf`, `7d2c16a`); the PR itself is not opened** (no GitHub write tool here; compare link in `pr-draft.md`) |
 | 3-run stability evidence | rows above | Met as stated |
 | Scorecard | `docs/quality-scorecard.md` (section "Required metrics: measured or not") | Met; some metrics partly measured, stated |
 | 20-minute live defence | `docs/demo-guide.md` | Prepared; the delivery is yours |
@@ -73,7 +73,7 @@ Section numbers follow the assignment (v1.0, issued 18 November 2026). Status wo
 
 | Requirement | Evidence | Status |
 |---|---|---|
-| Schedule + `pull_request` + `workflow_dispatch`; schedule on the default branch | workflow `on:`; A-17 | Defined; the file must reach the default branch (**Open**) |
+| Schedule + `pull_request` + `workflow_dispatch`; schedule on the default branch | workflow `on:`; A-17 | Defined; the file must reach the default branch for the schedule (**Open**); push triggers exist for `feat/**` |
 | Collector and RCA with `if: always()`, graceful with missing reports | `continue-on-error` + `if: always()`; CLIs exit 0 with a recorded warning when reports are missing (tested) | Met locally |
 | AI/reporting failures cannot hide the test result; secrets unavailable to untrusted PRs | Test step has no `continue-on-error`; `permissions: contents: read`; AI step skipped on PRs; `persist-credentials: false` | Met (static checks) |
 | Uploads: reports, traces, RCA artifacts | `qa-report-<run id>` with `reports/` and `test-results/`, 14-day retention | Met (static) |
@@ -83,7 +83,7 @@ Section numbers follow the assignment (v1.0, issued 18 November 2026). Status wo
 
 | Requirement | Evidence | Status |
 |---|---|---|
-| FI-01: change a locator or wrong expected total on a dedicated branch; classify `TEST_SCRIPT_DEFECT`; locate commit; minimal patch; prove pass | `docs/fault-injection.md`, `fi-01/` (RCA, `git-history.txt`, `repair.patch`, run summaries) | Met **in a sandbox clone** (no commit approved); commit IDs are sandbox IDs |
+| FI-01: change a locator or wrong expected total on a dedicated branch; classify `TEST_SCRIPT_DEFECT`; locate commit; minimal patch; prove pass | `docs/fault-injection.md`, `fi-01/` (RCA, `git-history.txt`, `repair.patch`, run summaries) | Met: rehearsed in a sandbox clone, then replayed on real branches `fi/01-script-fault` (`9357fdf`) and `fix/rca-t-5a5c24e4` (`7d2c16a`); test runs are from the sandbox (identical file content) |
 | FI-02: route interception, local only; classify environment or test-controlled; show network evidence; no false product-defect claim | `tests/fault-injection/fi02-network.spec.ts`, `fi-02/` | Met |
 | For each: before/after runs, commit IDs, screenshots/trace, AI hypothesis, rebuttal, human decision, final validated fix | same folders | All present **except the human decision (Open)**; rebuttals are assistant-drafted for you to confirm |
 | FI-03 (stretch) | none | Not done (optional) |
@@ -104,6 +104,6 @@ See `docs/submission-pack.md` for the item-by-item table. Summary of what is ope
 | UI and API coverage / data integrity | 25 UI + 19 API tests, flagship, cleanup logs | Boundary behaviour the site does not document is not asserted; residual-account uncertainty |
 | AI task decomposition and agent design | `skills/`, `agents/`, `docs/ai-policy.md`, validator tests | Several roles are human-invoked workflows; no live CI model |
 | AI RCA and classification | alternatives and uncertainty on every record, 2/2 on injected faults, test-controlled-fault rule | Scores uncalibrated; accuracy measured on 2 known faults only |
-| CI/CD and report automation | workflow and its 10 static tests | Never run on GitHub |
+| CI/CD and report automation | workflow and its 10 static tests | Run on GitHub as push runs only (run #2 caught a real Linux bug, run #3 green); no PR/manual/scheduled run |
 | Reliability, security, governance | secret scan, read-only token, audit logs, validator, write guard | Flaky rate 2.7% from site instability |
 | Communication, metrics, defence | `docs/demo-guide.md`, `docs/quality-scorecard.md` | Human triage time and cost not measured |
