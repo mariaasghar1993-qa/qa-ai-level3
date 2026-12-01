@@ -15,6 +15,6 @@ test.describe('Fault-injection target: cart arithmetic', () => {
     await app.details.addToCart(quantity);
     await app.cartModal.viewCart();
 
-    await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * (quantity + 1)}`);
+    await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * quantity}`);
   });
 });
