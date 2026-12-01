@@ -1,0 +1,12 @@
+{
+  "$comment": "Non-secret RCA policy. Changing this file is a reviewed change (see docs/ai-interaction-log.md H-14).",
+  "rerun": {
+    "maxAttemptsPerTest": 2,
+    "maxTotalReruns": 6,
+    "requireHealthyBeforeRerun": true,
+    "allowedProjects": ["ui", "api", "integration", "fi"],
+    "allowedFilePattern": "^tests/(ui|api|integration|fault-injection)/[A-Za-z0-9_.-]+\\.spec\\.ts$",
+    "excludedScenarios": ["AE-15", "AE-17"],
+    "excludedUrlPatterns": ["/payment", "/payment_done", "/download_invoice"]
+  }
+}

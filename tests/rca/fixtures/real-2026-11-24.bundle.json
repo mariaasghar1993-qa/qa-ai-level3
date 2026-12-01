@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T06:10:51.770Z",
+  "run": {
+    "runUrl": null,
+    "commitSha": "f65870461d71807d0096bb20ae2b7ffbe515dadb",
+    "branch": "feat/api-ui-automation",
+    "startedAt": "2026-11-24T10:20:54.062Z",
+    "workers": 2,
+    "totals": {
+      "expected": 41,
+      "unexpected": 4,
+      "flaky": 0,
+      "skipped": 0
+    }
+  },
+  "status": "OK",
+  "warnings": [],
+  "redactions": {
+    "windows-user-path": 7
+  },
+  "failures": [
+    {
+      "id": "t-dd4f7395",
+      "scenarioId": "AE-14",
+      "risk": "P0",
+      "title": "[AE-14][P0] a guest cart is still there after logging in",
+      "file": "tests/ui/cart.spec.ts",
+      "line": 74,
+      "project": "ui",
+      "outcome": "failed",
+      "attempts": 1,
+      "durationMs": 20008,
+      "error": {
+        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator:  locator('#cartModal')\nExpected: visible\nReceived: hidden\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toBeVisible\" locator('#cartModal') with timeout 10000ms\n  - waiting for locator('#cartModal')\n    23 × locator resolved to <div id=\"cartModal\" class=\"modal fade\">…</div>\n       - unexpected value \"hidden\"\n\n\n   at src\\pages\\ProductsPage.ts:113\n\n  111 |     await this.page.waitForLoadState('load');\n  112 |     await this.addToCartButton(productId).click();\n> 113 |     await expect(this.page.locator('#cartModal')).toBeVisible();\n      |                                                   ^\n  114 |   }\n  115 | }\n  116 |\n    at ProductsPage.addToCart (<user-home>\\Documents\\QA-Projects\\qa-ai-level3\\src\\pages\\ProductsPage.ts:113:51)\n    at <user-home>\\Documents\\QA-Projects\\qa-ai-level3\\tests\\ui\\cart.spec.ts:79:5",
+        "location": "src/pages/ProductsPage.ts:113"
+      },
+      "failingStep": "Test.expect (Expect \"toBeVisible\")",
+      "lastActions": [
+        {
+          "call": "BrowserContext.newPage"
+        },
+        {
+          "call": "APIRequestContext.fetch",
+          "target": "/api/productsList"
+        },
+        {
+          "call": "APIRequestContext.fetch",
+          "target": "/api/createAccount"
+        },
+        {
+          "call": "Frame.goto",
+          "target": "/products"
+        },
+        {
+          "call": "Route.abort"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "internal:role=heading[name=\"All Products\"i]"
+        },
+        {
+          "call": "Frame.click",
+          "target": ".features_items .productinfo >> a.add-to-cart[data-product-id=\"1\"]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "#cartModal"
+        }
+      ],
+      "annotations": [],
+      "network": [
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/1",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/api/productsList",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/api/createAccount",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        },
+        {
+          "method": "DELETE",
+          "target": "/api/deleteAccount",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": false
+        }
+      ],
+      "consoleErrors": [
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        }
+      ],
+      "domExcerpt": null,
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/cart-Cart-AE-14-P0-a-guest-7a157-till-there-after-logging-in-ui/test-failed-1.png",
+          "present": true
+        },
+        {
+          "kind": "video",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/cart-Cart-AE-14-P0-a-guest-7a157-till-there-after-logging-in-ui/video.webm",
+          "present": true
+        },
+        {
+          "kind": "error-context",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/cart-Cart-AE-14-P0-a-guest-7a157-till-there-after-logging-in-ui/error-context.md",
+          "present": true
+        },
+        {
+          "kind": "trace",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/cart-Cart-AE-14-P0-a-guest-7a157-till-there-after-logging-in-ui/trace.zip",
+          "present": true
+        }
+      ],
+      "cleanup": [
+        {
+          "status": "DELETED"
+        }
+      ],
+      "rerun": null
+    },
+    {
+      "id": "t-a208e8d3",
+      "scenarioId": "AE-07",
+      "risk": "P0",
+      "title": "[AE-07][P0] searching \"top\" shows exactly the relevant products",
+      "file": "tests/ui/catalog.spec.ts",
+      "line": 32,
+      "project": "ui",
+      "outcome": "failed",
+      "attempts": 1,
+      "durationMs": 4842,
+      "error": {
+        "message": "SchemaMismatchError: Response from /searchProduct (HTTP 520) did not match the expected schema: body is not valid JSON\nBody (first 300 chars): <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!\n\n   at src\\api\\client.ts:82\n\n  80 |         json = JSON.parse(rawText);\n  81 |       } catch {\n> 82 |         throw new SchemaMismatchError(path, httpStatus, 'body is not valid JSON', rawText);\n     |               ^\n  83 |       }\n  84 |       const parsed = schema.safeParse(json);\n  85 |       if (!parsed.success) {\n    at AutomationExerciseApi.call (<user-home>\\Documents\\QA-Projects\\qa-ai-level3\\src\\api\\client.ts:82:15)\n    at <user-home>\\Documents\\QA-Projects\\qa-ai-level3\\tests\\ui\\catalog.spec.ts:33:52",
+        "location": "src/api/client.ts:82"
+      },
+      "failingStep": null,
+      "lastActions": [
+        {
+          "call": "BrowserContext.newPage"
+        },
+        {
+          "call": "APIRequestContext.fetch",
+          "target": "/api/productsList"
+        },
+        {
+          "call": "APIRequestContext.fetch",
+          "target": "/api/searchProduct"
+        }
+      ],
+      "annotations": [],
+      "network": [
+        {
+          "method": "GET",
+          "target": "/api/productsList",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/api/searchProduct",
+          "sameOrigin": true,
+          "status": 520,
+          "beforeFailure": true
+        }
+      ],
+      "consoleErrors": [],
+      "domExcerpt": null,
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/catalog-Search-AE-07-P0-se-8b29d-actly-the-relevant-products-ui/test-failed-1.png",
+          "present": true
+        },
+        {
+          "kind": "video",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/catalog-Search-AE-07-P0-se-8b29d-actly-the-relevant-products-ui/video.webm",
+          "present": true
+        },
+        {
+          "kind": "error-context",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/catalog-Search-AE-07-P0-se-8b29d-actly-the-relevant-products-ui/error-context.md",
+          "present": true
+        },
+        {
+          "kind": "trace",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/catalog-Search-AE-07-P0-se-8b29d-actly-the-relevant-products-ui/trace.zip",
+          "present": true
+        }
+      ],
+      "cleanup": [],
+      "rerun": null
+    },
+    {
+      "id": "t-62d6781d",
+      "scenarioId": "AE-15",
+      "risk": "P0",
+      "title": "[AE-15][P0] flagship: a new customer searches, buys two products, checks addresses, downloads the invoice and the account is removed",
+      "file": "tests/ui/checkout.spec.ts",
+      "line": 26,
+      "project": "ui",
+      "outcome": "failed",
+      "attempts": 1,
+      "durationMs": 38491,
+      "error": {
+        "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByTestId('account-created')\nExpected pattern: /Account Created!/i\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveText\" getByTestId('account-created') with timeout 10000ms\n  - waiting for getByTestId('account-created')\n\n\n   at src\\pages\\AuthPages.ts:102\n\n  100 |\n  101 |   async expectAccountCreatedAndContinue(): Promise<void> {\n> 102 |     await expect(this.page.getByTestId('account-created')).toHaveText(/Account Created!/i);\n      |                                                            ^\n  103 |     await this.page.getByTestId('continue-button').click();\n  104 |   }\n  105 | }\n    at SignupFormPage.expectAccountCreatedAndContinue (<user-home>\\Documents\\QA-Projects\\qa-ai-level3\\src\\pages\\AuthPages.ts:102:60)\n    at <user-home>\\Documents\\QA-Projects\\qa-ai-level3\\tests\\ui\\checkout.spec.ts:73:24\n    at <user-home>\\Documents\\QA-Projects\\qa-ai-level3\\tests\\ui\\checkout.spec.ts:67:5",
+        "location": "src/pages/AuthPages.ts:102"
+      },
+      "failingStep": "[AE-15] proceed to checkout as a guest and register the account",
+      "lastActions": [
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"address2\"s]"
+        },
+        {
+          "call": "Frame.selectOption",
+          "target": "internal:testid=[data-qa=\"country\"s]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"state\"s]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"city\"s]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"zipcode\"s]"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "internal:testid=[data-qa=\"mobile_number\"s]"
+        },
+        {
+          "call": "Frame.click",
+          "target": "internal:testid=[data-qa=\"create-account\"s]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "internal:testid=[data-qa=\"account-created\"s]"
+        }
+      ],
+      "annotations": [],
+      "network": [
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/product_details/1",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/1",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/view_cart",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/get_product_picture/35",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "image",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/get_product_picture/43",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "image",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/get_product_picture/28",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "image",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/get_product_picture/33",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "image",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/get_product_picture/30",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "image",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/get_product_picture/40",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "image",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/get_product_picture/37",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "image",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/get_product_picture/20",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "image",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/2",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/view_cart",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/login",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/signup",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/signup",
+          "sameOrigin": true,
+          "status": 302,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/account_created",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/api/productsList",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        },
+        {
+          "method": "DELETE",
+          "target": "/api/deleteAccount",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": false
+        }
+      ],
+      "consoleErrors": [
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        },
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        }
+      ],
+      "domExcerpt": null,
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/checkout-Checkout-AE-15-P0-d9fc5--and-the-account-is-removed-ui/test-failed-1.png",
+          "present": true
+        },
+        {
+          "kind": "video",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/checkout-Checkout-AE-15-P0-d9fc5--and-the-account-is-removed-ui/video.webm",
+          "present": true
+        },
+        {
+          "kind": "error-context",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/checkout-Checkout-AE-15-P0-d9fc5--and-the-account-is-removed-ui/error-context.md",
+          "present": true
+        },
+        {
+          "kind": "trace",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/checkout-Checkout-AE-15-P0-d9fc5--and-the-account-is-removed-ui/trace.zip",
+          "present": true
+        }
+      ],
+      "cleanup": [
+        {
+          "status": "DELETED"
+        }
+      ],
+      "rerun": null
+    },
+    {
+      "id": "t-fb9f4fb9",
+      "scenarioId": "AE-16",
+      "risk": "P0",
+      "title": "[AE-16][P0] checkout shows the registered address as delivery and billing address, and the API agrees",
+      "file": "tests/ui/checkout.spec.ts",
+      "line": 136,
+      "project": "ui",
+      "outcome": "timedOut",
+      "attempts": 1,
+      "durationMs": 61889,
+      "error": {
+        "message": "Test timeout of 60000ms exceeded.",
+        "location": null
+      },
+      "failingStep": "Test.pw:api (Click)",
+      "lastActions": [
+        {
+          "call": "Route.abort"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "internal:role=heading[name=\"All Products\"i]"
+        },
+        {
+          "call": "Frame.click",
+          "target": ".features_items .productinfo >> a.add-to-cart[data-product-id=\"1\"]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "#cartModal"
+        },
+        {
+          "call": "Frame.click",
+          "target": "#cartModal >> internal:role=link[name=\"View Cart\"i]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "to.have.url"
+        },
+        {
+          "call": "Frame.click",
+          "target": "a.check_out >> internal:has-text=\"Proceed To Checkout\"i"
+        },
+        {
+          "call": "APIRequestContext.fetch",
+          "target": "/api/deleteAccount"
+        }
+      ],
+      "annotations": [],
+      "network": [
+        {
+          "method": "GET",
+          "target": "/login",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/login",
+          "sameOrigin": true,
+          "status": 302,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/products",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/1",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/view_cart",
+          "sameOrigin": true,
+          "status": 503,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "POST",
+          "target": "/api/createAccount",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/api/productsList",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        },
+        {
+          "method": "DELETE",
+          "target": "/api/deleteAccount",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        }
+      ],
+      "consoleErrors": [
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 503 ()"
+        }
+      ],
+      "domExcerpt": "```yaml\n- generic [active] [ref=f3e1]:\n  - heading \"This website is under heavy load (queue full)\" [level=2] [ref=f3e2]\n  - paragraph [ref=f3e3]: We're sorry, too many people are accessing this website at the same time. We're working on this problem. Please try again later.\n```",
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/checkout-Checkout-AE-16-P0-0ae1b--address-and-the-API-agrees-ui/test-failed-1.png",
+          "present": true
+        },
+        {
+          "kind": "video",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/checkout-Checkout-AE-16-P0-0ae1b--address-and-the-API-agrees-ui/video.webm",
+          "present": true
+        },
+        {
+          "kind": "error-context",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/checkout-Checkout-AE-16-P0-0ae1b--address-and-the-API-agrees-ui/error-context.md",
+          "present": true
+        },
+        {
+          "kind": "trace",
+          "path": "reports/archive/20261124T1020-failed-run/test-results/checkout-Checkout-AE-16-P0-0ae1b--address-and-the-API-agrees-ui/trace.zip",
+          "present": true
+        }
+      ],
+      "cleanup": [
+        {
+          "status": "DELETED"
+        }
+      ],
+      "rerun": null
+    }
+  ]
+}

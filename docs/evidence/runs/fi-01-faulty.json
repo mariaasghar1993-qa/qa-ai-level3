@@ -1,0 +1,29 @@
+{
+  "label": "fi-01-faulty",
+  "recordedAt": "2026-11-30T11:49:26.213Z",
+  "note": "FI-01 on branch fi/01-script-fault, commit a8a620e (expected total changed). 1 worker, 0 retries. Sandbox clone, not the real repository (commits were made outside the user repository because no commit was approved).",
+  "commit": "a8a620e",
+  "branch": "fi/01-script-fault",
+  "workingTreeClean": true,
+  "settings": {
+    "workers": 1,
+    "retries": 0,
+    "ci": false
+  },
+  "stats": {
+    "expected": 0,
+    "unexpected": 1,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "durationMs": 24669,
+  "tests": [
+    {
+      "title": "[FI-01][P1] the cart line total equals the unit price times the chosen quantity",
+      "project": "fi",
+      "status": "unexpected",
+      "attempts": 1,
+      "durationMs": 21808
+    }
+  ]
+}

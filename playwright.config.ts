@@ -27,5 +27,9 @@ export default defineConfig({
     { name: 'api', testDir: './tests/api' },
     { name: 'ui', testDir: './tests/ui', use: { ...devices['Desktop Chrome'] } },
     { name: 'integration', testDir: './tests/integration', use: { ...devices['Desktop Chrome'] } },
+    // Controlled fault-injection targets. In their normal state they pass; the faults are applied on purpose (docs/fault-injection.md).
+    { name: 'fi', testDir: './tests/fault-injection', use: { ...devices['Desktop Chrome'] } },
+    // Unit tests of the RCA tooling: no browser and no site traffic.
+    { name: 'rca', testDir: './tests/rca' },
   ],
 });

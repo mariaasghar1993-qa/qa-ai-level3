@@ -1,0 +1,29 @@
+{
+  "label": "fi-02-faulty",
+  "recordedAt": "2026-11-30T11:49:32.329Z",
+  "note": "FI-02 with FI_FAULT=network (route interception answers add_to_cart with 503). 1 worker, 0 retries. Real repository, commit f658704 plus uncommitted work.",
+  "commit": "f658704",
+  "branch": "feat/api-ui-automation",
+  "workingTreeClean": false,
+  "settings": {
+    "workers": 1,
+    "retries": 0,
+    "ci": false
+  },
+  "stats": {
+    "expected": 0,
+    "unexpected": 1,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "durationMs": 20414,
+  "tests": [
+    {
+      "title": "[FI-02][P1] adding a product from the list shows the added-to-cart confirmation",
+      "project": "fi",
+      "status": "unexpected",
+      "attempts": 1,
+      "durationMs": 17338
+    }
+  ]
+}

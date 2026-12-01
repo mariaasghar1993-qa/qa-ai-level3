@@ -1,0 +1,29 @@
+{
+  "label": "fi-01-fixed",
+  "recordedAt": "2026-11-30T11:49:29.440Z",
+  "note": "FI-01 after the minimal fix, commit fc0e69f on branch fix/rca-t-5a5c24e4. 1 worker, 0 retries. Sandbox clone, not the real repository (commits were made outside the user repository because no commit was approved).",
+  "commit": "fc0e69f",
+  "branch": "fix/rca-t-5a5c24e4",
+  "workingTreeClean": true,
+  "settings": {
+    "workers": 1,
+    "retries": 0,
+    "ci": false
+  },
+  "stats": {
+    "expected": 1,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0
+  },
+  "durationMs": 11815,
+  "tests": [
+    {
+      "title": "[FI-01][P1] the cart line total equals the unit price times the chosen quantity",
+      "project": "fi",
+      "status": "expected",
+      "attempts": 1,
+      "durationMs": 9654
+    }
+  ]
+}

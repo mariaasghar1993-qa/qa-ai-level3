@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-30T11:45:31.909Z",
+  "run": {
+    "runUrl": null,
+    "commitSha": "a8a620e450c148d3622edd08845aabe725cf0d04",
+    "branch": "fi/01-script-fault",
+    "startedAt": "2026-11-30T11:40:42.570Z",
+    "workers": 1,
+    "totals": {
+      "expected": 0,
+      "unexpected": 1,
+      "flaky": 0,
+      "skipped": 0
+    }
+  },
+  "status": "OK",
+  "warnings": [],
+  "redactions": {
+    "windows-user-path": 1
+  },
+  "failures": [
+    {
+      "id": "t-5a5c24e4",
+      "scenarioId": "FI-01",
+      "risk": "P1",
+      "title": "[FI-01][P1] the cart line total equals the unit price times the chosen quantity",
+      "file": "tests/fault-injection/fi01-cart-total.spec.ts",
+      "line": 7,
+      "project": "fi",
+      "outcome": "failed",
+      "attempts": 1,
+      "durationMs": 21808,
+      "error": {
+        "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  locator('#product-1').locator('.cart_total_price')\nExpected: \"Rs. 2000\"\nReceived: \"Rs. 1500\"\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveText\" locator('#product-1').locator('.cart_total_price') with timeout 10000ms\n  - waiting for locator('#product-1').locator('.cart_total_price')\n    23 × locator resolved to <p class=\"cart_total_price\">Rs. 1500</p>\n       - unexpected value \"Rs. 1500\"\n\n\n  16 |     await app.cartModal.viewCart();\n  17 |\n> 18 |     await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * (quantity + 1)}`);\n     |                                                                         ^\n  19 |   });\n  20 | });\n  21 |\n    at <user-home>\\AppData\\Local\\Temp\\fi-sandbox\\tests\\fault-injection\\fi01-cart-total.spec.ts:18:73",
+        "location": "tests/fault-injection/fi01-cart-total.spec.ts:18"
+      },
+      "failingStep": "Test.expect (Expect \"toHaveText\")",
+      "lastActions": [
+        {
+          "call": "Frame.expect",
+          "target": ".product-information >> internal:role=heading"
+        },
+        {
+          "call": "Frame.fill",
+          "target": "#quantity"
+        },
+        {
+          "call": "Frame.click",
+          "target": "internal:role=button[name=\"Add to cart\"i]"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "#cartModal"
+        },
+        {
+          "call": "Frame.click",
+          "target": "#cartModal >> internal:role=link[name=\"View Cart\"i]"
+        },
+        {
+          "call": "Route.abort"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "to.have.url"
+        },
+        {
+          "call": "Frame.expect",
+          "target": "#product-1 >> .cart_total_price"
+        }
+      ],
+      "annotations": [
+        {
+          "type": "site-503-retry",
+          "description": "GET /productsList retry #1"
+        }
+      ],
+      "network": [
+        {
+          "method": "GET",
+          "target": "/product_details/1",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/add_to_cart/1",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "xhr",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/view_cart",
+          "sameOrigin": true,
+          "status": 200,
+          "resourceType": "document",
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/api/productsList",
+          "sameOrigin": true,
+          "status": 503,
+          "beforeFailure": true
+        },
+        {
+          "method": "GET",
+          "target": "/api/productsList",
+          "sameOrigin": true,
+          "status": 200,
+          "beforeFailure": true
+        }
+      ],
+      "consoleErrors": [],
+      "domExcerpt": null,
+      "artifacts": [
+        {
+          "kind": "screenshot",
+          "path": "reports/fi/fi-01-faulty/test-results/fi01-cart-total-Fault-inje-352fa-e-times-the-chosen-quantity-fi/test-failed-1.png",
+          "present": true
+        },
+        {
+          "kind": "video",
+          "path": "reports/fi/fi-01-faulty/test-results/fi01-cart-total-Fault-inje-352fa-e-times-the-chosen-quantity-fi/video.webm",
+          "present": true
+        },
+        {
+          "kind": "error-context",
+          "path": "reports/fi/fi-01-faulty/test-results/fi01-cart-total-Fault-inje-352fa-e-times-the-chosen-quantity-fi/error-context.md",
+          "present": true
+        },
+        {
+          "kind": "trace",
+          "path": "reports/fi/fi-01-faulty/test-results/fi01-cart-total-Fault-inje-352fa-e-times-the-chosen-quantity-fi/trace.zip",
+          "present": true
+        }
+      ],
+      "cleanup": [],
+      "codeChange": {
+        "status": "RECENT_CHANGE",
+        "detail": "Line 18 of tests/fault-injection/fi01-cart-total.spec.ts was last changed by commit a8a620e, which is not part of the baseline main.",
+        "file": "tests/fault-injection/fi01-cart-total.spec.ts",
+        "line": 18,
+        "commit": "a8a620e",
+        "subject": "test: update expected cart line total",
+        "authorDate": "2026-11-30T11:40:38.000Z",
+        "previousLine": "await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * quantity}`);",
+        "currentLine": "await expect(app.cart.row(product.id).locator('.cart_total_price')).toHaveText(`Rs. ${unitPrice * (quantity + 1)}`);",
+        "baseline": "main"
+      },
+      "rerun": null
+    }
+  ]
+}

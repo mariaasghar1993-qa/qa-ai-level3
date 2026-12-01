@@ -11,8 +11,17 @@ Strategy, traceability, assumptions and the AI log are in [docs/](./docs).
 | UI/API consistency (AE-24) | Done |
 | UI automation (AE-01 to AE-04, AE-06 to AE-21) | Done: 25 tests, 20 scenario IDs, 8 negative/edge tests |
 | Flagship purchase journey (AE-15, with AE-16 and AE-17 steps) | Done |
-| Last full run (2026-11-24 10:20 UTC, pre-push validation) | **41 passed, 4 failed, 0 flaky: UNRESOLVED.** Failures: AE-14, AE-07 "top" (UI), AE-15 flagship, AE-16. Evidence at the time pointed to site instability (HTTP 520 on `/searchProduct`, HTTP 503 retries on several pages, missing modals/headings), but the cause is not confirmed. The earlier run the same day was 45/45 and the smoke subset passed 3 times (8/8). See `docs/traceability-matrix.md` section 7. |
-| CI (PR, manual, 05:00 Asia/Karachi), RCA tooling, fault injections, skills/agents | Not started (scaffold workflow is still the Playwright default) |
+| Last full run (2026-11-30 05:58 UTC, baseline) | **44 passed, 1 failed, 0 flaky.** The failure is AE-15, with `POST /payment → 503` in its trace. The 24 Nov run (41/4) is recorded in `docs/traceability-matrix.md` section 7. Both are classified by the RCA tool as ENVIRONMENT_OR_NETWORK, **pending human review** (no isolated re-run yet). |
+| RCA tooling (`tools/rca/`) | Collector, redaction, rule-based classifier with alternatives/uncertainty/verification, Markdown/JSON report, audit log, policy-bounded re-run, human review command, proposal generator with write guard; 116 unit tests pass (including checks that skills, agents, docs and the CI workflow match the code). Model-free only. **Confidence values are heuristic scores, not calibrated probabilities.** |
+| Skills, agents, architecture, AI policy (step 3D) | Done: `skills/` (4 files), `agents/` (orchestrator + 6 role files), `docs/architecture.md` (diagram), `docs/ai-policy.md`, `docs/rca-schema.json`. Roles are instruction contracts; test design and authoring are human-invoked assistant workflows, not automated services. |
+| Human-invoked AI step (3E) | Done and tested: `rca:prompt` → Copilot chat → `rca:ai-import` (validated, UNREVIEWED, never changes the classification). One real run on the archived 24 Nov failures is recorded as AI-019. The provider adapter is **disabled** (no approved provider; mock only with `RCA_ALLOW_MOCK=1`), so **there is no automated or CI AI call**. |
+| CI workflow (3F) | **Defined, statically checked and run locally; not yet run on GitHub.** `.github/workflows/playwright.yml`: triggers PR, manual (suite smoke/full) and cron `0 0 * * *` (= 05:00 Asia/Karachi); read-only token; `checks` job (typecheck + RCA unit tests) and `site-tests` job (Playwright, then RCA stages with `if: always()` and `continue-on-error`, job summary, artifact upload with reports, traces, screenshots). The AI step records a skip because no provider is approved. See V-63, V-64 and assumptions A-16, A-17. |
+| Fault injections FI-01 and FI-02 (3G) | **Both run, classified and documented** in `docs/fault-injection.md`: FI-01 (script fault) → `TEST_SCRIPT_DEFECT` 0.85 with the changed commit located, repair validated; FI-02 (route-interception 503) → `ENVIRONMENT_OR_NETWORK`, test-controlled, `PRODUCT_DEFECT` ruled out. **The FI-01 branch flow ran in a sandbox clone because no commit was approved yet.** The human decisions on both RCA records are **pending**. FI-03 was not done. |
+| Smoke stability (3G) | Three consecutive recorded runs: **8/8, 7 + 1 flaky, 8/8** (AE-11 passed on retry after a site 503; every failed attempt triaged, V-66). Not three clean runs. |
+| Latest full run (2026-11-30, CI settings) | **47 tests: 46 passed first time, 0 failed, 1 flaky** (AE-16, site 503 on `POST /login`, passed on retry), 360 s. |
+| Quality scorecard (3G) | `npm run scorecard` → `docs/quality-scorecard.md`: computed from recorded runs; RCA accuracy 2/2 on the two injected faults only. |
+| Submission pack and demo (3G, Phase 4) | `docs/submission-pack.md` (status, mandatory gates, gaps), `docs/evidence-index.md` (requirement → evidence), `docs/demo-guide.md` (10-minute outline, 20-minute run-sheet, Q and A). |
+| Not done / needs you | A real GitHub Actions run (needs a push); human decisions on the FI records; commit of all Phase 3 and 4 work; the real FI-01 branch and PR (draft prepared, `docs/evidence/fault-injection/fi-01/pr-draft.md`); FI-03 (stretch); an approved CI AI provider (none exists). Phase 4 deliverables are done; the open gates are listed in `docs/submission-pack.md` section 5. |
 
 ## Setup
 
@@ -33,8 +42,28 @@ Node.js 22 required.
 | `npm run test:api` | API tests only (no browser) |
 | `npm run test:ui` | UI tests (Chromium) |
 | `npx playwright test --project=integration` | UI + API consistency |
-| `npm run test:smoke` | Tests tagged `@smoke` |
+| `npm run test:smoke` | The `@smoke` subset of the API and UI projects (same as the pull-request job, 8 tests) |
+| `npx playwright test --project=fi` | The two fault-injection targets. They pass in their normal state; set `$env:FI_FAULT='network'` to apply the FI-02 network fault (use `$env:WORKERS=1; $env:RETRIES=0` so a retry cannot hide it) |
+| `npx tsx tools/scorecard/record-run-cli.ts --label <name>` | Store a small summary of the last run in `docs/evidence/runs/` (needs the JSON report: **do not** pass `--reporter=...`, it replaces the JSON reporter) |
+| `npm run scorecard` | Regenerate `docs/quality-scorecard.md` and `docs/evidence/scorecard.json` |
 | `npm run report` | Open the HTML report |
+| `npm run test:rca` | Unit tests of the RCA tooling (no browser, no site traffic) |
+| `npm run rca:collect` | Build the redacted evidence bundle `reports/rca/bundle.json` from the last run (run it **right after** the tests: the next Playwright run empties `test-results/`) |
+| `npm run rca:analyze` | Classify the bundle with the rules → `reports/rca/rca.json`, `rca.md`, `audit.jsonl` (no API key needed) |
+| `npm run rca:all` | Collect, then analyze |
+| `npm run rca:schema` | Regenerate `docs/rca-schema.json` from the Zod schemas (a unit test fails if it drifts) |
+| `npm run rca:rerun` | Bounded isolated re-run (max 2 attempts per test, 4 in total, only when the site health check passes) of eligible failures with fresh test data. **Checkout/payment scenarios are never re-run automatically** (`config/rca-policy.json`, decision H-14). Results go to `reports/rca/rerun.json`; run `rca:analyze` again to merge them |
+| `npm run rca:review -- --id <rcaId> --decision APPROVED\|REJECTED\|CHANGES_REQUESTED --reviewer "<name>" --note "<why>"` | Record a **human** decision. Automated-looking reviewer names, unknown ids and empty notes are refused |
+| `npm run rca:prompt` | Build the redacted AI prompt `reports/rca/ai/prompt.md` (max 5 failures, evidence wrapped as untrusted data). Nothing is sent anywhere |
+| `npm run rca:ai-import -- --response <file> --model "<name>" --by "<human>"` | Validate an answer pasted from Copilot chat and attach it as an UNREVIEWED hypothesis. Rejects invented evidence ids, over-confidence, weakening advice and secret-like text |
+| `npm run rca:ai` | Provider adapter. Records a skip unless a provider is approved (none is) |
+| `npm run rca:propose` | Write repair-proposal briefs to `reports/rca/proposals/` (text only, guarded: cannot write into `src/`, `tests/`, `config/` etc.; nothing is applied) |
+
+Both RCA stages accept `--out <dir>`; `rca:collect` also takes `--report`, `--results-dir`, `--cleanup-log`, `--baseline <rev>` (a known-good revision, enables git code-change evidence) and `--repo`.
+
+**PowerShell note:** `npm run <script> -- --flag` loses the flags in Windows PowerShell. Write `npm run <script> '--' --flag value` or call `npx tsx tools/...` directly (V-70).
+
+Use `--report`, `--results-dir` and `--cleanup-log` to analyse an archived run.
 
 Tags on every test: scenario ID (`@AE-07`), risk (`@P0`), layer (`@api`, `@ui`, `@integration`), `@negative`, `@smoke`. Titles start with `[AE-xx][Pn]`.
 

@@ -161,3 +161,17 @@ Tests were written and debugged during the day; earlier partial runs failed for 
 Not automated: TC 7, 25, 26 (out of scope by design), TC 15 and TC 16 order variants (stretch).
 Known gaps: no test proves behaviour for quantity 0, negative or non-numeric (not officially supported); AE-14 is only asserted for a clean session (V-49).
 
+## 8. Phase 3 traceability (updated 2026-11-30)
+
+| Requirement (assignment) | Where it is met | Evidence | Status |
+|---|---|---|---|
+| Structured RCA with the 8 categories, evidence, alternatives, confidence | `tools/rca/classify.ts`, `docs/rca-schema.json` | `docs/evidence/rca-samples/`, `docs/evidence/fault-injection/*/rca.json` | Built and tested (116 unit tests) |
+| FI-01 script fault: classify, locate commit, minimal patch, prove pass | `tests/fault-injection/fi01-cart-total.spec.ts`, `tools/rca/git.ts` | `docs/fault-injection.md`, `docs/evidence/fault-injection/fi-01/` | Done in a **sandbox clone** (no commit approved); human decision pending |
+| FI-02 network fault via route interception, no false product-defect claim | `tests/fault-injection/fi02-network.spec.ts`, classifier test-controlled rule | `docs/evidence/fault-injection/fi-02/` | Done; human decision pending |
+| FI-03 flaky timing (stretch) | none | none | **Not done** |
+| Three consecutive smoke runs, or every failure triaged | `npm run test:smoke` | `docs/evidence/runs/smoke-1..3.json`, V-66 | 8/8, 7 + 1 flaky (AE-11, triaged), 8/8: met only as "documented and triaged" |
+| Quality scorecard (pass rate, flaky rate, duration, RCA accuracy, time to triage, maintenance effort) | `tools/scorecard/` | `docs/quality-scorecard.md` | Built; maintenance effort and human triage time are only partly measurable (stated in the file) |
+| CI: PR, manual, 05:00 Asia/Karachi, always-run RCA, artifacts, secrets safe | `.github/workflows/playwright.yml` | `tests/rca/workflow.ci.spec.ts`, actionlint, V-63, V-64 | Defined and statically verified; **no GitHub run yet** |
+| Human approval of AI output and audit log | `rca:review`, `audit.jsonl`, `docs/ai-interaction-log.md` | H-01 to H-21 | Built; FI human decisions pending |
+| Skills, agents, orchestrator | `skills/`, `agents/` | `docs/architecture.md`, `docs/ai-policy.md` | Contracts built; not all roles are automated services (H-18) |
+

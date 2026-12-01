@@ -8,8 +8,21 @@
     "test": "playwright test",
     "test:api": "playwright test --project=api",
     "test:ui": "playwright test --project=ui",
-    "test:smoke": "playwright test --grep @smoke",
-    "report": "playwright show-report reports/html"
+    "test:smoke": "playwright test --project=api --project=ui --grep @smoke",
+    "report": "playwright show-report reports/html",
+    "rca:collect": "tsx tools/rca/collect-cli.ts",
+    "rca:analyze": "tsx tools/rca/analyze-cli.ts",
+    "test:rca": "playwright test --project=rca",
+    "rca:all": "npm run rca:collect && npm run rca:analyze",
+    "rca:rerun": "tsx tools/rca/rerun-cli.ts",
+    "rca:review": "tsx tools/rca/review-cli.ts",
+    "rca:propose": "tsx tools/rca/propose-cli.ts",
+    "rca:schema": "tsx tools/rca/export-schema.ts",
+    "rca:prompt": "tsx tools/rca/ai-prompt-cli.ts",
+    "rca:ai-import": "tsx tools/rca/ai-import-cli.ts",
+    "rca:ai": "tsx tools/rca/ai-cli.ts",
+    "run:record": "tsx tools/scorecard/record-run-cli.ts",
+    "scorecard": "tsx tools/scorecard/scorecard-cli.ts"
   },
   "keywords": [],
   "author": "",
@@ -18,7 +31,9 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
+    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   }
 }
